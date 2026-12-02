@@ -15,3 +15,6 @@ Use existing balance and insect art, not third-party artwork. Warm ivory and oli
 
 ## Typography
 Existing locally licensed Source Serif 4, Georgia fallback; system sans for masthead and controls. Masthead-first hierarchy selected for landing; headline-first serif for article. Article prose 19–21px, 64ch, 1.78–1.82 leading. No new fonts. Rendered type specimens and full visual release gate pending.
+
+## Owner correction
+Do not replace the original natural companion behavior with predetermined CSS trajectories. Restore the spring-driven, scroll-aware engine on the landing, with compact-screen geometry and a pause control. Original dark palette, reading CSS and protected admin boundary remain.

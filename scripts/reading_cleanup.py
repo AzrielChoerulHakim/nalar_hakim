@@ -26,7 +26,7 @@ def clean_reading_ui(html, path):
         toggle = '<button type="button" class="theme-toggle" data-theme-toggle hidden>Terang</button>'
         html = html.replace(toggle, '', 1).replace('</nav>', toggle + '</nav>', 1)
         html = html.replace('Aktifkan gambar untuk satu gerak menimbang.', 'Bidang warna bertemu pada satu poros timbangan.')
-        motion += '<script src="preview/hero-companions.js" defer></script>'
+        motion += '<link rel="stylesheet" href="preview/hero-companions.css"><script src="preview/hero-companions.js" defer></script>'
     def compact_nav(match):
         nav = match.group(0)
         for full, short in (('Telaah Fenomena', 'Telaah'), ('Bedah Putusan atau Norma', 'Bedah')):

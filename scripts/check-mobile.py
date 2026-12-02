@@ -220,6 +220,36 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert all(x is not None and x>=4.5 for x in ratios),ratios
                 print('EDITORIAL LAYOUT PASS',path,w,h,ratios,flush=True)
             ctx.close()
+        # Verify real flight, sequential theme handover, pause and reduced motion on both inputs.
+        for w,h in ((390,844),(1440,900)):
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
+            p=ctx.new_page()
+            p.goto(url+'index.html')
+            p.evaluate("localStorage.setItem('nalar-hakim-theme','light')")
+            p.reload()
+            butterfly=p.locator('.nature-butterfly')
+            butterfly.wait_for(state='attached')
+            first=butterfly.evaluate("e=>e.style.transform")
+            p.wait_for_timeout(350)
+            assert first!=butterfly.evaluate("e=>e.style.transform")
+            p.wait_for_function("document.querySelector('.nature-butterfly')?.dataset.flight==='rest'",timeout=15000)
+            assert butterfly.get_attribute('data-perch-kind') in ('statue','letter','margin')
+            p.locator('[data-theme-toggle]').click()
+            assert p.locator('.nature-butterfly').count()==1
+            p.wait_for_function("document.querySelectorAll('.nature-firefly').length===3 && !document.querySelector('.nature-butterfly')",timeout=15000)
+            assert len(set(p.locator('.nature-firefly').evaluate_all("xs=>xs.map(x=>x.style.getPropertyValue('--firefly-delay'))")))==3
+            p.locator('.nature-pause').click()
+            assert not p.locator('.nature-companions').is_visible()
+            p.locator('.nature-pause').click()
+            assert p.locator('.nature-companions').is_visible()
+            p.emulate_media(reduced_motion='reduce')
+            p.wait_for_function("!document.querySelector('.nature-companions')")
+            assert p.locator('.nature-pause').count()==0
+            p.emulate_media(reduced_motion='no-preference')
+            p.wait_for_function("document.querySelectorAll('.nature-firefly').length===3")
+            p.goto(url+route)
+            assert p.locator('.nature-companions').count()==0
+            ctx.close()
         # 200% text-size stress test (explicit computed font scaling, not browser zoom).
         for w in (320,390):
             ctx=browser.new_context(viewport={'width':w,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')

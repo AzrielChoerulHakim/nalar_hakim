@@ -11,6 +11,7 @@ for p in pages:
     count+=1
     assert not re.search(r'<script src="[^"]*preview/(motion|editorial-motion|article-transitions|nature-scene|desktop-nature)\.js',html),p
     assert ('preview/hero-companions.js' in html) == (p == ROOT/'index.html'), p
+    assert ('preview/hero-companions.css' in html) == (p == ROOT/'index.html'), p
     if p == ROOT/'index.html':
         assert html.count('data-theme-toggle hidden') == 1, p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
