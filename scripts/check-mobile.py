@@ -220,9 +220,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert all(x is not None and x>=4.5 for x in ratios),ratios
                 print('EDITORIAL LAYOUT PASS',path,w,h,ratios,flush=True)
             ctx.close()
-        # Verify real flight, sequential theme handover, pause and reduced motion on both inputs.
-        for w,h in ((390,844),(1440,900)):
-            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
+        # Regressions: fixed outer body dimensions through real scroll and forced fallback.
+        # Wing transforms are deliberately excluded: flapping is part of the original art.
+        for w,h in ((320,800),(390,844),(1440,900),(844,390)):
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<1024,is_mobile=w<1024,reduced_motion='no-preference')
             p=ctx.new_page()
             p.goto(url+'index.html')
             p.evaluate("localStorage.setItem('nalar-hakim-theme','light')")
@@ -234,14 +235,32 @@ with tempfile.TemporaryDirectory() as tmp:
             assert first!=butterfly.evaluate("e=>e.style.transform")
             p.wait_for_function("document.querySelector('.nature-butterfly')?.dataset.flight==='rest'",timeout=15000)
             assert butterfly.get_attribute('data-perch-kind') in ('statue','letter','margin')
+            assert p.locator('.nature-pause').count()==0
+            def dimensions(selector):
+                return p.locator(selector).evaluate_all("xs=>xs.map(x=>[getComputedStyle(x).width,getComputedStyle(x).height,x.style.getPropertyValue('--visitor-size')])")
+            def fixed_size_probe(selector):
+                before=dimensions(selector)
+                assert before
+                for ratio in (0,.17,.39,.58,.8,1,.58,.17,0):
+                    p.evaluate("(f)=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)",ratio)
+                    p.wait_for_timeout(110)
+                    assert dimensions(selector)==before, (w,selector,ratio,before,dimensions(selector))
+                # Force the exact historic bug path, where all heading and SVG perches are unavailable.
+                probe_style=p.add_style_tag(content="#landing-title,#landing-manifest-title,#landing-channels-title,#landing-invitation-title,.landing-footer-brand,[data-nature-scene] svg{display:none!important}")
+                p.evaluate("window.dispatchEvent(new Event('resize'))")
+                p.wait_for_function("(s)=>[...document.querySelectorAll(s)].every(x=>x.dataset.perchKind==='margin')",arg=selector)
+                assert dimensions(selector)==before, (w,selector,'fallback',before,dimensions(selector))
+                probe_style.evaluate("e=>e.remove()")
+                p.evaluate("window.dispatchEvent(new Event('resize'))")
+                p.wait_for_timeout(150)
+                assert dimensions(selector)==before
+                print('COMPANION SIZE PASS',w,h,selector,before,flush=True)
+            fixed_size_probe('.nature-butterfly')
             p.locator('[data-theme-toggle]').click()
             assert p.locator('.nature-butterfly').count()==1
             p.wait_for_function("document.querySelectorAll('.nature-firefly').length===3 && !document.querySelector('.nature-butterfly')",timeout=15000)
             assert len(set(p.locator('.nature-firefly').evaluate_all("xs=>xs.map(x=>x.style.getPropertyValue('--firefly-delay'))")))==3
-            p.locator('.nature-pause').click()
-            assert not p.locator('.nature-companions').is_visible()
-            p.locator('.nature-pause').click()
-            assert p.locator('.nature-companions').is_visible()
+            fixed_size_probe('.nature-firefly')
             p.emulate_media(reduced_motion='reduce')
             p.wait_for_function("!document.querySelector('.nature-companions')")
             assert p.locator('.nature-pause').count()==0

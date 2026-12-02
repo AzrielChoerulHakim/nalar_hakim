@@ -12,11 +12,11 @@
   let layer, themeWatcher, resizeObserver, frame = 0, restTimer = 0;
   let visitors = [], theme = '', desired = '', phase = 'idle', suspended = false;
   let dirty = true, clock = 0, last = 0, activeHeading, targets = [], statuePoint;
-  let nextWander = 0, pauseButton, paused = false;
+  let nextWander = 0, gutter = 0;
   let textContext;
   const glyphMetrics = new Map();
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const available = () => media.matches && !document.hidden && !suspended && !paused;
+  const available = () => media.matches && !document.hidden && !suspended;
   const currentTheme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
   // A shared engraved wing is mirrored within separately hinged groups.
   // Glowing antenna tips use small radial paints, not costly blur filters.
@@ -111,6 +111,8 @@
   }
   function measure() {
     dirty = false;
+    const shell=document.querySelector('.landing-shell')?.getBoundingClientRect();
+    gutter=shell?Math.max(0,Math.min(shell.left,innerWidth-shell.right)):0;
     const candidates = headings.map((element,index) => ({element,index,rect:element.getBoundingClientRect()}))
       .filter(h => h.rect.width > 0 && h.rect.height > 0 && h.rect.top >= 48 && h.rect.top < innerHeight-100);
     if (!candidates.some(h => h.element === activeHeading)) {
@@ -135,21 +137,21 @@
       const r=statue.getBoundingClientRect();
       const matrix=statue.getScreenCTM?.();
       const point=matrix && typeof DOMPoint==='function' ? new DOMPoint(288.6,82.36).matrixTransform(matrix) : {x:r.left+r.width*(288.6/560),y:r.top+r.height*(82.36/500)};
-      if (point.y>=60 && point.y<innerHeight-70) statuePoint={x:point.x,y:point.y,kind:'statue',key:'statue'};
+      if (r.width>0 && r.height>0 && point.y>=60 && point.y<innerHeight-70) statuePoint={x:point.x,y:point.y,kind:'statue',key:'statue'};
     }
   }
   function marginTarget(index,size) {
-    // On a small screen keep resting visitors in the actual page gutters.
-    const shell=document.querySelector('.landing-shell')?.getBoundingClientRect();
-    const gutter=shell?Math.max(0,Math.min(shell.left,innerWidth-shell.right)):16;
-    const fitted=compact()?Math.min(size,Math.max(12,gutter-3)):size;
-    const edge=compact()?Math.max(fitted/2+1,gutter/2):72;
-    return {x:clamp(index===1?innerWidth-edge:edge,fitted/2+1,innerWidth-fitted/2-1),y:innerHeight*[.29,.47,.69][index],size:fitted,kind:'margin',key:`margin:${index}`};
+    // Body dimensions belong to the creature, never to its destination.
+    // If no full-sized perch fits the gutter, fly out of the picture instead
+    // of shrinking or sitting over reading content. The next scroll re-enters.
+    const fits=gutter>=size+6;
+    const edge=fits?Math.min(gutter/2,72):-size;
+    return {x:index===1?innerWidth-edge:edge,y:innerHeight*[.29,.47,.69][index],
+      kind:'margin',key:`${fits?'margin':'offstage'}:${index}`};
   }
   function targetFor(v) {
-    const size=compact()?(v.kind==='butterfly'?42:38):(v.kind==='butterfly'?64:48);
-    if (v.kind==='butterfly') return statuePoint || targets[targets.length>1?1:0] || marginTarget(0,size);
-    return targets[v.index] || marginTarget(v.index,size);
+    if (v.kind==='butterfly') return statuePoint || targets[targets.length>1?1:0] || marginTarget(0,v.size);
+    return targets[v.index] || marginTarget(v.index,v.size);
   }
   function paint(v) {
     const foot = v.kind==='butterfly' ? .86 : .65625;
@@ -178,7 +180,7 @@
       node.style.setProperty('--firefly-delay',`${-i*1.7}s`);node.style.setProperty('--firefly-period',`${4.7+i*.9}s`);
       node.dataset.flight='fly';node.dataset.phase='entering';node.dataset.paused=String(!available());
       layer.append(node);
-      const v={node,body:node.querySelector(`.${kind}-body`),kind,index:i,size,baseSize:size,x:i===1?innerWidth+size:-size,y:clamp(innerHeight*(.24+i*.17),70,innerHeight-90),vx:0,vy:0,rest:false,started:clock,ready:clock+i*.22,wanderUntil:0};
+      const v={node,body:node.querySelector(`.${kind}-body`),kind,index:i,size,x:i===1?innerWidth+size:-size,y:clamp(innerHeight*(.24+i*.17),70,innerHeight-90),vx:0,vy:0,rest:false,started:clock,ready:clock+i*.22,wanderUntil:0};
       visitors.push(v);paint(v);
     }
   }
@@ -201,7 +203,9 @@
     restTimer=setTimeout(()=>{
       restTimer=0;
       if(!available()||phase!=='settled')return;
-      const v=visitors[nextWander++%visitors.length];
+      const visible=visitors.filter(v=>!v.node.dataset.perch?.startsWith('offstage:'));
+      if(!visible.length)return;
+      const v=visible[nextWander++%visible.length];
       v.wanderUntil=clock+1.8;fly(v);wake();
     },13000+nextWander%3*1700);
   }
@@ -226,8 +230,6 @@
     visitors.forEach(v=>{
       if(clock<v.ready) {moving=true;return;}
       const target=targetFor(v), distance=Math.hypot(target.x-v.x,target.y-v.y);
-      const fitted=target.size || (compact()?(v.kind==='butterfly'?42:38):(v.kind==='butterfly'?64:48));
-      if(v.size!==fitted){v.size=fitted;v.node.style.setProperty('--visitor-size',`${fitted}px`);}
       const wandering=clock<v.wanderUntil;
       if(distance>1.8||wandering)fly(v);
       v.node.dataset.perchKind=target.kind;v.node.dataset.perch=target.key;
@@ -256,13 +258,6 @@
     if(available()){dirty=true;wake();}else stop();
   }
   function onScroll(){dirty=true;wake();}
-  function togglePause(){
-    paused=!paused;
-    pauseButton.setAttribute('aria-pressed',String(paused));
-    pauseButton.textContent=paused?'Lanjutkan gerak':'Jeda gerak';
-    layer.hidden=paused;
-    if(!paused)themeChanged();else sync();
-  }
   function onHide(){suspended=true;sync();}
   function onShow(){suspended=false;sync();}
   function destroy(){
@@ -271,17 +266,13 @@
     window.removeEventListener('nh:layout-settled',onScroll);
     window.removeEventListener('pagehide',onHide);window.removeEventListener('pageshow',onShow);
     document.removeEventListener('visibilitychange',sync);
-    layer?.remove();layer=undefined;pauseButton?.remove();pauseButton=undefined;theme='';desired='';phase='idle';suspended=false;paused=false;activeHeading=undefined;
+    layer?.remove();layer=undefined;theme='';desired='';phase='idle';suspended=false;activeHeading=undefined;
   }
   function setup(){
     if(!media.matches){destroy();return;}
     if(layer){themeChanged();return;}
     layer=document.createElement('div');layer.className='nature-companions';layer.setAttribute('aria-hidden','true');
     document.body.append(layer);
-    pauseButton=document.createElement('button');
-    pauseButton.type='button';pauseButton.className='nature-pause';pauseButton.textContent='Jeda gerak';
-    pauseButton.setAttribute('aria-pressed','false');pauseButton.addEventListener('click',togglePause);
-    scene.append(pauseButton);
     themeWatcher=new MutationObserver(themeChanged);themeWatcher.observe(root,{attributes:true,attributeFilter:['data-theme']});
     if(window.ResizeObserver){resizeObserver=new ResizeObserver(onScroll);headings.forEach(h=>resizeObserver.observe(h));}
     window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);

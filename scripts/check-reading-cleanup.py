@@ -13,6 +13,7 @@ for p in pages:
     assert ('preview/hero-companions.js' in html) == (p == ROOT/'index.html'), p
     assert ('preview/hero-companions.css' in html) == (p == ROOT/'index.html'), p
     if p == ROOT/'index.html':
+        assert 'nature-pause' not in html, p
         assert html.count('data-theme-toggle hidden') == 1, p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
     assert '<svg class="nh-icon' not in html,p
@@ -22,3 +23,10 @@ for p in pages:
     if p.parent.parent.name=='artikel':
         assert 'id="sumber-rujukan"' in html,p
 print(f'PASS: {count} public pages, gallery companions scoped to landing; core reading landmarks remain')
+
+engine=(ROOT/'preview/hero-companions.js').read_text()
+styles=(ROOT/'preview/hero-companions.css').read_text()
+assert engine.count("style.setProperty('--visitor-size'")==1, 'Only allocate size when creature enters'
+assert not re.search(r'v\.size\s*=',engine), 'No target-driven resize'
+assert 'nature-pause' not in engine and 'nature-pause' not in styles, 'No unused pause UI'
+print('PASS: fixed companion body dimensions and retired pause control')

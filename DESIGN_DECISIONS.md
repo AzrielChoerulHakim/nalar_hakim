@@ -18,3 +18,6 @@ Existing locally licensed Source Serif 4, Georgia fallback; system sans for mast
 
 ## Owner correction
 Do not replace the original natural companion behavior with predetermined CSS trajectories. Restore the spring-driven, scroll-aware engine on the landing, with compact-screen geometry and a pause control. Original dark palette, reading CSS and protected admin boundary remain.
+
+## Companion regression repair
+Owner requires consistent body size and no pause control. Preserve original spring trajectory and wing/lantern motion; separate target geometry from immutable per-visitor dimensions. When a narrow gutter cannot fit the body, use offstage flight instead of scaling or a text-overlapping perch. No other page composition, color, typography, article or admin changes. See docs/CUBIST_GALLERY.md for scope and evidence limits.
