@@ -10,6 +10,39 @@ PROGRESS = Path(__file__).with_name("reading-progress.js").read_text(encoding="u
 BALANCE = Path(__file__).with_name("mobile-balance.js").read_text(encoding="utf-8")
 CASUAL_PAGES = ["index.html","tentang.html","kirim-naskah.html","kebijakan-redaksi.html"]
 
+def published_art(slug, class_name):
+    # Only use the actual matching published artwork; new articles without
+    # artwork get a text-only entry, never a fabricated decorative thumbnail.
+    if not re.fullmatch(r'[a-z0-9-]+', slug):
+        return ''
+    path = f'preview/covers/{slug}.webp'
+    if not (Path(__file__).resolve().parents[1] / path).is_file():
+        return ''
+    return f'<img class="{class_name}" src="{path}" alt="" loading="lazy" decoding="async">'
+
+
+def enhance_gallery(html, path):
+    if path == 'index.html':
+        def add_art(match):
+            section = match.group(0)
+            slug = re.search(r'<blockquote cite="artikel/([a-z0-9-]+)/"', section)
+            image = published_art(slug.group(1), 'nh-quote-image') if slug else ''
+            return section.replace('</section>', '<figure class="nh-quote-art" aria-hidden="true">' + image + '</figure>\n</section>', 1) if image else section
+        html = re.sub(r'<section class="quote-portal landing-shell"[\s\S]*?</section>', add_art, html, count=1)
+        html = html.replace('Di sini kita membaca dan mempertanyakan hukum. Semua tulisan gratis dibaca. Kalau punya gagasan, kirim tulisan tanpa nama, gelar, jabatan, atau instansi.', 'Baca esai, telaah peristiwa, dan bedah putusan. Gratis, tanpa akun. Punya tulisan? Kirim dengan nama samaran.')
+    if path == 'beranda.html':
+        def add_thumb(match):
+            article = match.group(0)
+            slug = re.search(r'href="artikel/([a-z0-9-]+)/"', article)
+            image = published_art(slug.group(1), 'nh-rail-art') if slug else ''
+            return article.replace('<article class="rail-story">', '<article class="rail-story">' + image, 1) if image else article
+        html = re.sub(r'<article class="rail-story">[\s\S]*?</article>', add_thumb, html)
+        # Keep the authentic featured excerpt rather than two competing editorial callouts.
+        if 'class="nh-mobile-quote"' in html:
+            html = re.sub(r'<div class="rail-note">[\s\S]*?</div>', '', html, count=1)
+    return html
+
+
 def clean_reading_ui(html, path):
     for pattern, replacement in RULES:
         replacement = re.sub(r'\$(\d+)', lambda m: r'\g<' + m.group(1) + '>', replacement)
@@ -33,4 +66,7 @@ def clean_reading_ui(html, path):
             nav = nav.replace('>' + full + '</a>', ' aria-label="' + full + '"><span class="nh-nav-full">' + full + '</span><span class="nh-nav-short" aria-hidden="true">' + short + '</span></a>')
         return nav
     html = re.sub(r'<nav class="publication-nav"[\s\S]*?</nav>', compact_nav, html)
+    if path in ('index.html', 'beranda.html'):
+        html = enhance_gallery(html, path)
+        motion += '<link rel="stylesheet" href="preview/editorial-gallery.css">'
     return html.replace('</head>', motion + '</head>', 1)

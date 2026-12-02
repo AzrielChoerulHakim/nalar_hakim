@@ -16,6 +16,12 @@ for p in pages:
         assert 'nature-pause' not in html, p
         assert html.count('data-theme-toggle hidden') == 1, p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
+    assert ('preview/editorial-gallery.css' in html) == (p in (ROOT/'index.html', ROOT/'beranda.html')), p
+    if p == ROOT/'index.html':
+        assert 'class="nh-quote-art"' in html and 'class="nh-quote-image"' in html, p
+    if p == ROOT/'beranda.html':
+        assert html.count('class="nh-rail-art"') == 2, p
+        assert 'class="rail-note"' not in html, p
     assert '<svg class="nh-icon' not in html,p
     assert 'data-scale-replay' not in html,p
     assert 'id="gagasan"' not in html,p

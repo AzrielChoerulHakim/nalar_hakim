@@ -21,3 +21,6 @@ Do not replace the original natural companion behavior with predetermined CSS tr
 
 ## Companion regression repair
 Owner requires consistent body size and no pause control. Preserve original spring trajectory and wing/lantern motion; separate target geometry from immutable per-visitor dimensions. When a narrow gutter cannot fit the body, use offstage flight instead of scaling or a text-overlapping perch. No other page composition, color, typography, article or admin changes. See docs/CUBIST_GALLERY.md for scope and evidence limits.
+
+## Illustrated edition enhancement
+Keep the chosen gallery/book architecture. Use authentic published illustration instead of more decorative geometry; replace the generic diagonal backdrop with two opposing planes aligned to the scale fulcrum. The opening quote gains its own matching artwork, the reading room gains distinct lead and compact illustrated rail, and the repeated editorial callout gives way to the existing authentic excerpt. Source Serif 4 for reading and editorial headings, existing sans masthead/navigation; no new font or motion. Narrow stylesheet loaded only for index/beranda; existing article and companion files preserved. Previous CI passed; new rendered QA is required for this revision.

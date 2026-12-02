@@ -220,6 +220,26 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert all(x is not None and x>=4.5 for x in ratios),ratios
                 print('EDITORIAL LAYOUT PASS',path,w,h,ratios,flush=True)
             ctx.close()
+        # The gallery must use actual published images, not repeated fallback ornaments.
+        for w,h in WIDTHS:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce')
+            p=ctx.new_page()
+            for path,selector,count in [('index.html','.nh-quote-image',1),('beranda.html','.nh-rail-art',2)]:
+                p.goto(url+path)
+                p.evaluate('document.fonts.ready')
+                p.locator(selector).evaluate_all("(xs)=>xs.forEach(x=>x.loading='eager')")
+                assert p.locator(selector).count()==count
+                p.wait_for_function("(s)=>[...document.querySelectorAll(s)].every(x=>x.complete&&x.naturalWidth>0)",arg=selector)
+                assert p.locator(selector).evaluate_all("xs=>xs.every(x=>x.getAttribute('src').includes('preview/covers/')&&x.alt==='')")
+                for theme in ('light','dark'):
+                    p.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
+                    p.locator(selector).first.scroll_into_view_if_needed()
+                    record(p,path,w,h,'gallery-'+theme)
+                    shot(p,'gallery-'+path+'-'+str(w)+'-'+theme+'.png')
+                if path=='beranda.html':
+                    assert p.locator('.nh-mobile-quote').is_visible()
+                    assert p.locator('.rail-note').count()==0
+            ctx.close()
         # Regressions: fixed outer body dimensions through real scroll and forced fallback.
         # Wing transforms are deliberately excluded: flapping is part of the original art.
         for w,h in ((320,800),(390,844),(1440,900),(844,390)):
