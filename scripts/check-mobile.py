@@ -182,6 +182,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 p.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
                 record(p,path,w,h,'editorial-layout')
                 if path=='index.html':
+                    assert p.locator('.landing-hero-actions a').count()==1
+                    assert p.locator('.nh-feature-title a').count()==1
+                    assert p.locator('#bentuk').bounding_box()['y'] < p.locator('#sikap').bounding_box()['y']
+                    assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
+                    assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e,'::before').display")=='none'
+                    assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
                     if w==390 and h==844:
                         assert p.locator('.landing-primary').bounding_box()['y']+p.locator('.landing-primary').bounding_box()['height']<=h
                     continue

@@ -22,6 +22,11 @@ for p in pages:
     if p == ROOT/'beranda.html':
         assert html.count('class="nh-rail-art"') == 2, p
         assert 'class="rail-note"' not in html, p
+    assert ('preview/landing-cover.css' in html) == (p == ROOT/'index.html'), p
+    if p == ROOT/'index.html':
+        assert 'class="landing-secondary"' not in html, p
+        assert 'class="nh-feature-title" id="quote-portal-title"><a href="artikel/' in html, p
+        assert html.index('class="quote-portal landing-shell"') < html.index('<section id="bentuk"') < html.index('<section id="sikap"') < html.index('<section id="kirim"'), p
     assert '<svg class="nh-icon' not in html,p
     assert 'data-scale-replay' not in html,p
     assert 'id="gagasan"' not in html,p

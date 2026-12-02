@@ -1,0 +1,144 @@
+/* The front cover of an independent legal journal, not a service landing page.
+   All selectors are scoped to the landing; no change to the reading room or articles. */
+@media screen {
+ .nh-landing .landing-hero{padding-top:0}
+ .nh-landing .landing-hero-stage{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;
+  padding:clamp(18px,3vw,44px) 0 clamp(24px,4vw,56px);
+  align-items:start;
+ }
+ .nh-landing .nature-hero-copy{display:contents}
+ .nh-landing .landing-hero h1{
+  grid-column:1;grid-row:1;margin:0;min-width:0;
+  font-family:var(--reading-font);font-weight:600;
+  font-size:clamp(57px,18vw,118px);line-height:.89;
+  letter-spacing:-.065em;color:var(--text);overflow-wrap:anywhere;
+ }
+ .nh-landing .landing-hero h1>span{display:block}
+ .nh-landing .landing-hero h1>span+span{margin-top:0}
+ .nh-landing .landing-title-stop{color:var(--accent)}
+ /* The existing sculpture is the art. No enclosing card, artificial gradient,
+    shadow, or extra geometric decoration behind the published drawing. */
+ .nh-landing .landing-hero-stage .scale-scene{
+  grid-column:1;grid-row:2;width:min(100%,350px);max-width:100%;
+  margin:4px auto 8px;padding:0;
+  background:transparent;border:0;box-shadow:none;overflow:visible;
+ }
+ .nh-landing .landing-hero-stage .scale-scene::before,
+ .nh-landing .landing-hero-stage .scale-scene::after{display:none;content:none}
+ .nh-landing .scale-scene .scale-trigger{background:transparent}
+ .nh-landing .scale-scene .nature-art{width:100%;height:auto;max-height:208px}
+ .nh-landing .landing-hero-statement{
+  grid-column:1;grid-row:3;font:600 clamp(25px,7vw,36px)/1.18 var(--reading-font);
+  letter-spacing:-.028em;max-width:24ch;margin:0;color:var(--accent);
+ }
+ .nh-landing .landing-hero-caption{
+  grid-column:1;grid-row:4;font:400 17px/1.55 var(--reading-font);
+  margin:10px 0 0;max-width:42ch;color:var(--text);
+ }
+ .nh-landing .landing-hero-actions{
+  grid-column:1;grid-row:5;margin:14px 0 0;display:block;max-width:none;
+ }
+ .nh-landing .landing-hero-actions .landing-primary{
+  display:inline-flex;width:auto;min-height:48px;max-width:100%;
+  padding:10px 0;justify-content:flex-start;
+  border:0;border-bottom:2px solid var(--accent);
+  border-radius:0;background:transparent;color:var(--accent);
+  box-shadow:none;text-align:left;text-decoration:none;
+  font:600 17px/1.35 var(--ui-font);
+ }
+ .nh-landing .landing-hero-actions .landing-primary>span{font:inherit}
+ .nh-landing .landing-hero-actions .landing-primary:hover{background:transparent;color:var(--text);border-color:var(--text);text-decoration:underline;text-underline-offset:.22em}
+ .nh-landing .landing-hero-actions .landing-primary:focus-visible{outline-offset:5px}
+ /* The opening article is a real editorial spread: the title is the reading
+    entrance, the verbatim thesis is supporting copy, and art is its own cover. */
+ .nh-landing .quote-portal,
+ .nh-landing .quote-portal:has(.nh-quote-art){
+  padding-block:clamp(28px,5vw,66px);border-top:1px solid var(--control-line);
+  border-bottom:0;align-items:start;
+ }
+ .nh-landing .quote-portal .nh-quote-art{
+  border:0;padding:0;background:transparent;box-shadow:none;
+ }
+ .nh-landing .quote-portal .nh-quote-art img{
+  width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent;
+ }
+ .nh-landing .quote-portal-copy .nh-feature-title{
+  font:600 clamp(27px,4.4vw,58px)/1.12 var(--reading-font);
+  letter-spacing:-.035em;margin:0 0 18px;color:var(--text);
+  overflow-wrap:break-word;text-wrap:pretty;
+ }
+ .nh-landing .nh-feature-title a{color:inherit;text-decoration:none}
+ .nh-landing .nh-feature-title a:hover,.nh-landing .nh-feature-title a:focus-visible{
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;
+ }
+ .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy blockquote p,
+ .nh-landing .quote-portal .quote-portal-copy blockquote p{
+  font:400 clamp(19px,1.7vw,24px)/1.58 var(--reading-font);letter-spacing:0;
+ }
+ .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-source,
+ .nh-landing .quote-portal .quote-portal-source{
+  margin:0 0 12px;font:500 13px/1.5 var(--ui-font);color:var(--muted);
+ }
+ /* The categories are a table of contents, not service tiles. */
+ .nh-landing .landing-channels{background:var(--bg);padding:0 0 clamp(30px,5vw,64px)}
+ .nh-landing .landing-channel-heading{display:block;padding:18px 0 22px;border-top:1px solid var(--control-line)}
+ .nh-landing .landing-channel-heading h2{font:600 clamp(24px,2.7vw,36px)/1.2 var(--reading-font);letter-spacing:-.025em}
+ .nh-landing .landing-channel-heading p{margin:7px 0 0;color:var(--muted)}
+ .nh-landing .landing-channel{min-height:0;padding:16px 0;gap:8px 30px;background:transparent}
+ .nh-landing .landing-channel-name{font:600 clamp(26px,3.2vw,43px)/1.18 var(--reading-font)}
+ .nh-landing .landing-channel:hover,.nh-landing .landing-channel:focus-visible{background:transparent;color:var(--accent)}
+ .nh-landing .landing-channel:focus-visible{outline-offset:3px}
+ /* Editorial policy and submission are a quieter colophon, after the reading routes. */
+ .nh-landing .landing-manifest{margin:0;padding-block:clamp(30px,5vw,70px);background:var(--surface)}
+ .nh-landing .landing-manifest h2{font:600 clamp(34px,4.4vw,61px)/1.06 var(--reading-font);letter-spacing:-.035em}
+ .nh-landing .landing-manifest-lead{font:400 clamp(20px,2vw,26px)/1.58 var(--reading-font);max-width:40ch}
+ .nh-landing .landing-manifest-notes{padding-top:18px}
+ .nh-landing .landing-invitation{padding-block:clamp(30px,5vw,65px)}
+ .nh-landing .landing-invitation h2{font:600 clamp(32px,4vw,54px)/1.1 var(--reading-font);letter-spacing:-.03em;margin:0}
+ .nh-landing .landing-submission-grid{margin-top:20px}
+ .nh-landing .landing-submission-grid>p{font:400 clamp(18px,1.7vw,22px)/1.6 var(--reading-font)}
+ .nh-landing .landing-submission-steps{list-style:decimal}
+ .nh-landing .landing-final-link{display:inline-flex;max-width:100%;width:auto;padding:12px 0;border:0;border-bottom:1px solid var(--control-line);font:600 17px/1.4 var(--ui-font)}
+ .nh-landing .landing-footer-bottom{gap:12px 24px}
+ @media(min-width:900px){
+  .nh-landing .landing-hero-stage{
+   grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+   grid-template-rows:auto auto auto auto;
+   column-gap:clamp(32px,5vw,80px);row-gap:0;align-items:start;
+  }
+  .nh-landing .landing-hero h1{
+   grid-column:1/-1;grid-row:1;
+   display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .20em;
+   font-size:clamp(81px,11.2vw,170px);line-height:.91;
+   padding-bottom:clamp(14px,2vw,26px);border-bottom:1px solid var(--control-line);
+  }
+  .nh-landing .landing-hero h1>span{display:block;min-width:0;max-width:100%}
+  .nh-landing .landing-hero-stage .scale-scene{
+   grid-column:2;grid-row:2/5;align-self:center;
+   width:100%;margin:0;max-width:100%;
+  }
+  .nh-landing .scale-scene .nature-art{max-height:380px}
+  .nh-landing .landing-hero-statement{
+   grid-column:1;grid-row:2;margin-top:clamp(22px,4vw,54px);
+   align-self:end;font-size:clamp(34px,4vw,56px);line-height:1.1;
+  }
+  .nh-landing .landing-hero-caption{grid-column:1;grid-row:3;font-size:clamp(18px,1.65vw,23px);margin-top:18px}
+  .nh-landing .landing-hero-actions{grid-column:1;grid-row:4;align-self:start;margin:18px 0 20px}
+  .nh-landing .quote-portal:has(.nh-quote-art){
+   grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);
+   gap:clamp(28px,5vw,76px);align-items:center;
+  }
+  .nh-landing .quote-portal .nh-quote-art{grid-column:1;grid-row:1}
+  .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy{grid-column:2;grid-row:1}
+  .nh-landing .landing-channel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:22px 0}
+ }
+ @media(min-width:640px) and (max-width:899px){
+  .nh-landing .landing-hero h1{font-size:clamp(72px,13vw,110px)}
+  .nh-landing .landing-hero-stage .scale-scene{width:min(100%,470px)}
+  .nh-landing .scale-scene .nature-art{max-height:260px}
+ }
+ @media(max-width:359px){
+  .nh-landing .scale-scene .nature-art{max-height:178px}
+ }
+}

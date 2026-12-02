@@ -43,6 +43,24 @@ def enhance_gallery(html, path):
     return html
 
 
+def refine_landing(html):
+    # Preserve all actual manuscript text and article identifiers; make its
+    # title (rather than a generic editorial label) the entry point.
+    html = re.sub(r'<a class="landing-secondary" href="kirim-naskah\.html">[\s\S]*?</a>', '', html, count=1)
+    html = html.replace('Baca esai, telaah peristiwa, dan bedah putusan. Gratis, tanpa akun. Punya tulisan? Kirim dengan nama samaran.', 'Esai, telaah peristiwa, dan bedah putusan. Dibaca gratis, ditulis dengan nama samaran.')
+    pattern = r'<div class="quote-portal-copy"><h2 class="eyebrow" id="quote-portal-title">[^<]*</h2>(<blockquote[\s\S]*?</blockquote>)<p class="quote-portal-source">(.*?) · (<a href="[^"]+">[\s\S]*?</a>)</p></div>'
+    html = re.sub(pattern, lambda m: '<div class="quote-portal-copy"><p class="quote-portal-source">' + m.group(2) + '</p><h2 class="nh-feature-title" id="quote-portal-title">' + m.group(3) + '</h2>' + m.group(1) + '</div>', html, count=1)
+    # Reading comes before submission policy, not a generic about/services funnel.
+    manifest = re.search(r'<section id="sikap"[\s\S]*?</section>', html)
+    channels = re.search(r'<section id="bentuk"[\s\S]*?</section>', html)
+    if manifest and channels and manifest.start() < channels.start():
+        html = html[:manifest.start()] + channels.group(0) + html[manifest.end():channels.start()] + manifest.group(0) + html[channels.end():]
+    html = html.replace('Mau baca apa?', 'Tiga bentuk tulisan')
+    html = html.replace('<p>Mulai dari gagasan, peristiwa, aturan, atau putusan.</p>', '')
+    html = html.replace('Punya tulisan?</h2>', 'Kirim tulisan</h2>')
+    return html
+
+
 def clean_reading_ui(html, path):
     for pattern, replacement in RULES:
         replacement = re.sub(r'\$(\d+)', lambda m: r'\g<' + m.group(1) + '>', replacement)
@@ -69,4 +87,7 @@ def clean_reading_ui(html, path):
     if path in ('index.html', 'beranda.html'):
         html = enhance_gallery(html, path)
         motion += '<link rel="stylesheet" href="preview/editorial-gallery.css">'
+    if path == 'index.html':
+        html = refine_landing(html)
+        motion += '<link rel="stylesheet" href="preview/landing-cover.css">'
     return html.replace('</head>', motion + '</head>', 1)
