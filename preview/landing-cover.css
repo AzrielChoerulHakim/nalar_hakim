@@ -200,3 +200,150 @@
   .nh-landing .scale-scene .nature-art{max-height:220px}
  }
 }
+
+/* Dua sisi pertimbangan — an authored diptych, not generic hero decoration.
+   The external paintings share the original 560 x 500 SVG's coordinate space.
+   Native HTML text never overlaps the illustration. */
+@media screen {
+ .nh-landing{
+  --nh-gallery-paper:#E5D8BD;
+  --nh-gallery-ink:#354D41;
+  --nh-gallery-umber:#8D4D3A;
+ }
+ html[data-theme="dark"] .nh-landing{
+  --nh-gallery-paper:#61715D;
+  --nh-gallery-ink:#E4E9E1;
+  --nh-gallery-umber:#D1A78D;
+ }
+ .nh-landing .landing-header{border-bottom:1px solid var(--control-line)}
+ .nh-landing .landing-hero-stage{
+  gap:0;padding:clamp(19px,3vw,38px) 0 clamp(30px,4vw,65px);
+ }
+ .nh-landing .landing-hero h1{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;
+  font:600 clamp(54px,15vw,105px)/.88 var(--reading-font);
+  letter-spacing:-.055em;color:var(--text);border:0;padding:0;margin:0 0 16px;
+ }
+ .nh-landing .landing-hero h1>span+span{justify-self:end;margin:0;max-width:100%}
+ .nh-landing .landing-title-stop{color:var(--nh-gallery-umber)}
+ .nh-landing .landing-hero-stage .scale-scene{
+  width:min(100%,480px);max-width:100%;margin:0 auto 20px;
+  background:transparent;border:0;box-shadow:none;
+ }
+ .nh-landing .scale-scene .scale-trigger{
+  position:relative;isolation:isolate;overflow:hidden;
+  aspect-ratio:560/500;border-radius:0;
+  background:var(--nh-gallery-paper);
+ }
+ .nh-landing .scale-scene .scale-trigger::before,
+ .nh-landing .scale-scene .scale-trigger::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-repeat:no-repeat;background-size:100% 100%;
+ }
+ .nh-landing .scale-scene .scale-trigger::before{background-image:url("art/dualisme-day.svg?v=57506eb5b2");opacity:1}
+ .nh-landing .scale-scene .scale-trigger::after{background-image:url("art/dualisme-night.svg?v=c9a8e9c175");opacity:0}
+ html[data-theme="dark"] .nh-landing .scale-scene .scale-trigger::before{opacity:0}
+ html[data-theme="dark"] .nh-landing .scale-scene .scale-trigger::after{opacity:1}
+ .nh-landing .scale-scene .nature-art{
+  position:relative;z-index:1;display:block;width:100%;height:auto;
+  max-height:none;aspect-ratio:560/500;overflow:visible;
+ }
+ .nh-landing .landing-hero-statement{
+  font:400 italic clamp(26px,7vw,40px)/1.19 var(--reading-font);
+  letter-spacing:-.026em;color:var(--accent);margin:0;max-width:23ch;
+ }
+ .nh-landing .landing-hero-caption{font:400 17px/1.55 var(--reading-font);max-width:40ch;margin:12px 0 0}
+ .nh-landing .landing-hero-actions{margin-top:14px}
+ .nh-landing .landing-hero-actions .landing-primary{
+  color:var(--bg);background:var(--accent);border:1px solid var(--accent);
+  padding:12px 19px;min-height:48px;
+ }
+ .nh-landing .landing-hero-actions .landing-primary:hover{
+  color:var(--accent);background:var(--bg);border-color:var(--accent);
+ }
+ /* Featured publication: a gallery opening rather than a uniform news card. */
+ .nh-landing .quote-portal:has(.nh-quote-art){
+  padding-block:clamp(26px,5vw,72px);gap:clamp(22px,4vw,64px);
+  border-top:1px solid var(--control-line);align-items:start;
+ }
+ .nh-landing .quote-portal .nh-quote-art{position:relative;margin:0;background:transparent}
+ .nh-landing .quote-portal .nh-quote-art img{
+  width:100%;height:auto;object-fit:contain;aspect-ratio:auto;
+ }
+ .nh-landing .quote-portal-copy .nh-feature-title{
+  font-size:clamp(29px,4.1vw,56px);line-height:1.12;letter-spacing:-.035em;
+ }
+ .nh-landing .quote-portal-copy .quote-portal-source{
+  color:var(--nh-gallery-umber);font-weight:600;
+ }
+ .nh-landing .quote-portal .quote-portal-copy blockquote{
+  border-inline-start:1px solid var(--control-line);
+  padding-inline-start:clamp(14px,2vw,24px);margin-top:22px;
+ }
+ .nh-landing .quote-portal .quote-portal-copy blockquote p{
+  font-size:clamp(19px,1.65vw,24px);line-height:1.6;
+ }
+ /* A changing rhythm of real article records, not identical card grids. */
+ .nh-landing .landing-channels{padding-bottom:clamp(36px,5vw,76px)}
+ .nh-landing .landing-channel-heading h2{font:600 clamp(26px,3vw,40px)/1.2 var(--reading-font)}
+ .nh-landing .nh-catalog-group{gap:18px;padding-block:26px}
+ .nh-landing .nh-catalog-group h3{font:400 italic clamp(27px,3vw,45px)/1.12 var(--reading-font)}
+ .nh-landing .nh-catalog-group h3 a{color:var(--accent)}
+ .nh-landing .nh-catalog-title{font:600 clamp(21px,2.2vw,31px)/1.28 var(--reading-font)}
+ .nh-landing .nh-catalog-code{color:var(--nh-gallery-umber)}
+ .nh-landing .landing-manifest{
+  background:var(--surface);border-top:1px solid var(--line);
+  padding-block:clamp(42px,7vw,94px)
+ }
+ .nh-landing .landing-manifest h2{
+  font:400 italic clamp(36px,5vw,68px)/1.07 var(--reading-font);color:var(--accent);
+ }
+ .nh-landing .landing-invitation{padding-block:clamp(34px,5vw,76px)}
+ .nh-landing .landing-footer-brand{font-family:var(--reading-font);letter-spacing:-.03em}
+ @media(prefers-reduced-motion:no-preference){
+  .nh-landing .scale-scene .scale-trigger::before,
+  .nh-landing .scale-scene .scale-trigger::after{transition:opacity 520ms ease}
+ }
+ @media(min-width:900px){
+  .nh-landing .landing-hero-stage{
+   grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+   grid-template-rows:auto auto auto 1fr;
+   column-gap:clamp(26px,4vw,62px);row-gap:0;align-items:start;
+  }
+  .nh-landing .landing-hero h1{
+   grid-column:1;grid-row:1;
+   font-size:clamp(75px,9.6vw,142px);line-height:.88;
+   margin:0 0 clamp(20px,3vw,42px);
+  }
+  .nh-landing .landing-hero-stage .scale-scene{
+   grid-column:2;grid-row:1/5;align-self:start;width:100%;max-width:720px;margin:0;
+  }
+  .nh-landing .landing-hero-statement{
+   grid-column:1;grid-row:2;font-size:clamp(33px,3.65vw,52px);margin:0;align-self:start;
+  }
+  .nh-landing .landing-hero-caption{grid-column:1;grid-row:3;font-size:clamp(18px,1.5vw,22px);margin-top:16px}
+  .nh-landing .landing-hero-actions{grid-column:1;grid-row:4;margin:20px 0 0;align-self:start}
+  .nh-landing .quote-portal:has(.nh-quote-art){
+   grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:start;
+  }
+  .nh-landing .quote-portal .nh-quote-art{grid-column:1;grid-row:1}
+  .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy{grid-column:2;grid-row:1;padding-top:clamp(12px,3vw,46px)}
+  .nh-landing .nh-catalog-group{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:40px}
+  .nh-landing .nh-catalog-group ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:24px}
+  .nh-landing .nh-catalog-group li{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:0;border:0}
+  .nh-landing .nh-catalog-group li+li{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+ }
+ @media(min-width:640px) and (max-width:899px){
+  .nh-landing .landing-hero h1{font-size:clamp(68px,12vw,105px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .nh-landing .landing-hero h1>span+span{justify-self:end}
+ }
+ @media(max-width:639px){
+  .nh-landing .landing-hero h1{font-size:clamp(48px,15.8vw,89px)}
+  .nh-landing .landing-hero-stage .scale-scene{width:min(100%,360px);margin-bottom:18px}
+  .nh-landing .quote-portal .nh-quote-art{grid-row:1}
+ }
+ @media(max-width:359px){
+  .nh-landing .landing-hero h1{font-size:clamp(43px,15vw,54px)}
+  .nh-landing .landing-hero-stage .scale-scene{width:min(100%,292px)}
+ }
+}

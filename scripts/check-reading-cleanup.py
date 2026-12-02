@@ -46,3 +46,13 @@ assert engine.count("style.setProperty('--visitor-size'")==1, 'Only allocate siz
 assert not re.search(r'v\.size\s*=',engine), 'No target-driven resize'
 assert 'nature-pause' not in engine and 'nature-pause' not in styles, 'No unused pause UI'
 print('PASS: fixed companion body dimensions and retired pause control')
+
+# Art is landing-scoped, static, and in the original scale's coordinate space.
+from xml.etree import ElementTree
+for variant in ('day','night'):
+    art=ROOT/f'preview/art/dualisme-{variant}.svg'
+    root=ElementTree.parse(art).getroot()
+    assert root.attrib.get('viewBox')=='0 0 560 500', art
+    assert not any(node.tag.endswith('script') for node in root.iter()), art
+    assert f'dualisme-{variant}.svg' in (ROOT/'preview/landing-cover.css').read_text(), art
+print('PASS: original-scale diptych, no executable artwork')

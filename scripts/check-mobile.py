@@ -195,6 +195,16 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('#bentuk').bounding_box()['y'] < p.locator('#sikap').bounding_box()['y']
                     assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
                     assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e,'::before').display")=='none'
+                    stage=p.locator('.scale-trigger')
+                    assert 'dualisme-day.svg' in stage.evaluate("e=>getComputedStyle(e,'::before').backgroundImage")
+                    assert 'dualisme-night.svg' in stage.evaluate("e=>getComputedStyle(e,'::after').backgroundImage")
+                    assert stage.evaluate("e=>getComputedStyle(e,'::before').opacity")=='1'
+                    assert stage.evaluate("e=>getComputedStyle(e,'::after').opacity")=='0'
+                    assert stage.evaluate("""e=>{const s=e.querySelector('svg').getBoundingClientRect(),b=e.getBoundingClientRect();return Math.abs(s.width-b.width)<2&&Math.abs(s.height-b.height)<2}""")
+                    assert p.evaluate("""async()=>{const t=document.querySelector('.scale-trigger');const urls=['::before','::after'].map(s=>getComputedStyle(t,s).backgroundImage.replace(/^url\\(["']?|["']?\\)$/g,''));return (await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})))).every(Boolean)}""")
+                    p.evaluate("document.documentElement.dataset.theme='dark'")
+                    assert stage.evaluate("e=>getComputedStyle(e,'::after').opacity")=='1'
+                    p.evaluate("document.documentElement.dataset.theme='light'")
                     assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
                     if w==390 and h==844:
                         assert p.locator('.landing-primary').bounding_box()['y']+p.locator('.landing-primary').bounding_box()['height']<=h
@@ -314,6 +324,26 @@ with tempfile.TemporaryDirectory() as tmp:
                 record(p,path,w,844,'text-200')
                 if path in ('index.html','beranda.html',route):
                     shot(p,'text-200-'+path.replace('/','-')+'-'+str(w)+'.png')
+            ctx.close()
+        # Landing-only design evidence in both themes, at all seven target widths.
+        for w,h in WIDTHS:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce')
+            p=ctx.new_page()
+            p.goto(url+'index.html')
+            p.evaluate('document.fonts.ready')
+            for theme in ('light','dark'):
+                p.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
+                p.evaluate('window.scrollTo(0,0)')
+                record(p,'index.html',w,h,'diptych-'+theme)
+                shot(p,'diptych-'+str(w)+'x'+str(h)+'-'+theme+'.png')
+                if w in (320,390,1440):
+                    data=base64.b64encode(p.screenshot(type='jpeg',quality=62,animations='disabled')).decode()
+                    label='diptych-'+str(w)+'-'+theme
+                    for i in range(0,len(data),8000): print('VISUAL '+label+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
+            # Fallback serif must retain the same usable page, even with the webfont unavailable.
+            style=p.add_style_tag(content=".nh-landing{--reading-font:Georgia,serif!important}")
+            record(p,'index.html',w,h,'diptych-fallback')
+            style.evaluate("e=>e.remove()")
             ctx.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.
         ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')

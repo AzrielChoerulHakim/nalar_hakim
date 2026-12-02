@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500">
+<title>Dua sisi pertimbangan</title>
+<desc>Kolase kubisme orisinal: dua profil berhadapan, lembar hukum bertumpuk, bidang kosong di tengah untuk timbangan.</desc>
+<!-- Deliberately drawn silhouettes and overlapping cut-paper planes. The open
+     axis at x=288.6 is reserved for the existing, separately animated sculpture. -->
+<path fill="#687565" d="M0 0H560V500H0Z"/>
+<path fill="#435B4A" d="M0 0H230L185 68 213 111 171 157 0 190Z"/>
+<path fill="#B59D72" d="M230 0H411L369 87 329 114 213 111 185 68Z"/>
+<path fill="#855544" d="M411 0H560V120L475 87 432 129 369 87Z"/>
+<path fill="#253A30" d="M0 0H89Q49 36 47 86L0 118Z"/>
+<path fill="#61715D" d="M213 111L329 114 369 87 432 129 395 191 417 267 374 340 398 411 335 500H181L147 420 180 339 144 275 171 157Z"/>
+<path fill="#80633E" d="M0 190L171 157 144 275 180 339 147 420 0 456Z"/>
+<path fill="#435B4A" d="M560 120V392L417 267 395 191 432 129 475 87Z"/>
+<path fill="#253A30" d="M560 392V500H335L398 411 374 340 417 267Z"/>
+<!-- Left profile, turned toward the scale. Curves interrupt the cut-paper facets. -->
+<path fill="#1C3028" d="M0 109Q33 67 82 77Q126 78 141 123L133 159 162 202 132 213 142 233 121 241 126 272Q105 294 80 282L74 331 0 350Z"/>
+<path fill="#B59D72" d="M55 84Q106 73 128 117L105 147 133 159 162 202 132 213 142 233 110 224 84 185 76 146Z"/>
+<path fill="#855544" d="M0 109L55 84 76 146 53 202 0 224Z"/>
+<path fill="#78917A" d="M0 224L53 202 84 185 110 224 121 241 126 272 80 282 74 331 0 350Z"/>
+<path fill="#687565" d="M88 149Q108 138 125 157Q107 169 92 159Z"/>
+<path fill="#1C3028" d="M103 151L111 147 117 155 112 162 103 160Z"/>
+<path fill="none" stroke="#B8BFA6" stroke-width="2" stroke-linecap="round" d="M85 142Q104 132 123 146M111 224L132 229M82 273Q99 277 117 268"/>
+<!-- Right profile: a different viewpoint, not a mirrored silhouette. -->
+<path fill="#1C3028" d="M560 61Q497 44 459 77Q432 101 438 145L449 174 410 215 439 228 429 244 450 251 443 282Q461 305 488 295L499 354 560 370Z"/>
+<path fill="#78917A" d="M560 61Q497 44 459 77L482 134 449 174 410 215 439 228 469 207 510 151 560 139Z"/>
+<path fill="#855544" d="M510 151L560 139V271L490 265 469 207Z"/>
+<path fill="#B59D72" d="M439 228L469 207 490 265 488 295Q461 305 443 282L450 251 429 244Z"/>
+<path fill="#687565" d="M449 166Q468 149 484 163Q467 179 451 173Z"/>
+<path fill="#1C3028" d="M464 160L473 157 477 165 469 172 461 167Z"/>
+<path fill="none" stroke="#B8BFA6" stroke-width="2" stroke-linecap="round" d="M450 155Q469 142 486 153M438 238L455 242M451 279Q471 287 483 278"/>
+<!-- Folded papers below the competing faces; no imitation legal text. -->
+<path fill="#253A30" d="M0 350L74 331 173 374 181 500H0Z"/>
+<path fill="#78917A" d="M0 407L108 362 181 411 134 500H0Z"/>
+<path fill="#B59D72" d="M47 403L136 371 200 416 166 478 81 463Z"/>
+<path fill="#687565" d="M136 371L147 427 200 416Z"/>
+<path fill="#855544" d="M81 463L166 478 134 500H39Z"/>
+<path fill="#80633E" d="M499 354L560 370V500H335L389 448Z"/>
+<path fill="#435B4A" d="M388 397L469 365 526 416 497 473 405 458Z"/>
+<path fill="#687565" d="M469 365L476 420 526 416Z"/>
+<path fill="#B59D72" d="M405 458L497 473 464 500H363Z"/>
+<!-- Sparse incised marks follow the actual folds; no random particles or texture filter. -->
+<g fill="none" stroke="#B8BFA6" stroke-width="1" opacity=".38" stroke-linecap="round">
+<path d="M10 28L64 13M12 36L57 23M195 15L211 5M17 253L39 239M17 261L42 245M77 391L116 377M82 398L121 384M94 443L142 452M97 449L139 457M491 32L545 48M503 28L545 41M527 291L551 295M525 299L550 303M406 403L448 386M411 410L449 394M415 441L458 449"/>
+</g>
+</svg>

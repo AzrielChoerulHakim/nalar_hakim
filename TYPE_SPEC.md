@@ -8,3 +8,6 @@ Use Source Serif 4 for the cover masthead and real essay title; existing system 
 
 ## Compact mobile cover and catalogue
 Prior 390px rendered evidence: repeated header name and two-line masthead consumed the opening; choose compact single-line serif masthead with wrapping fallback, a larger unmodified scale, 21–30px actual article titles and 13px permanent article codes. Category titles are genuine archive links. No typography change outside landing. Current screenshot review pending.
+
+## Diptych revision
+Keep the Source Serif 4 family. Selected staggered voice-led masthead with italic legal thesis, modest serif supporting copy, and real catalogue titles. Mobile stack uses natural word wrapping and art within viewport; desktop type never overprints the sculpture. The existing licensed font and fallback unchanged. Browser fallback-serif, 200% text and text-spacing probes; actual new screenshot review and three rendered monochrome specimens remain pending.
