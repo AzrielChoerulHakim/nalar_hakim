@@ -25,6 +25,11 @@ for p in pages:
     assert ('preview/landing-cover.css' in html) == (p == ROOT/'index.html'), p
     if p == ROOT/'index.html':
         assert 'class="landing-secondary"' not in html, p
+        assert 'class="landing-brand"' not in html, p
+        assert 'class="landing-channel-list nh-catalog"' in html, p
+        assert html.count('class="nh-catalog-group"') == 3, p
+        assert html.count('class="nh-catalog-title"') >= 3, p
+        assert 'class="landing-submission-steps"' not in html, p
         assert 'class="nh-feature-title" id="quote-portal-title"><a href="artikel/' in html, p
         assert html.index('class="quote-portal landing-shell"') < html.index('<section id="bentuk"') < html.index('<section id="sikap"') < html.index('<section id="kirim"'), p
     assert '<svg class="nh-icon' not in html,p

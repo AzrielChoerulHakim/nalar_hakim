@@ -235,7 +235,7 @@ for written in WRITTEN:
   return match.group(1)+url+'?v='+sha256(asset.read_bytes()).hexdigest()[:10]+match.group(3)
  html=render_navigation_icons(dest.read_text(encoding='utf-8'))
  if not re.search(r'http-equiv="refresh"',html):
-  html=clean_reading_ui(html,written)
+  html=clean_reading_ui(html,written,POSTS if written == 'index.html' else ())
  html=re.sub(r'((?:href|src)=")([^"?]+\.(?:css|js|svg|webp))(")',version_asset,html)
  dest.write_text(html,encoding='utf-8')
 print(f'Built {len(WRITTEN)} HTML pages, {len(POSTS)} articles, search index and sitemap')

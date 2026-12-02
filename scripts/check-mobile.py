@@ -183,6 +183,14 @@ with tempfile.TemporaryDirectory() as tmp:
                 record(p,path,w,h,'editorial-layout')
                 if path=='index.html':
                     assert p.locator('.landing-hero-actions a').count()==1
+                    assert p.locator('.landing-brand').count()==0
+                    assert p.locator('.nh-catalog-group').count()==3
+                    assert p.locator('.nh-catalog-title').count()>=3
+                    assert p.locator('.landing-submission-steps').count()==0
+                    for entry in p.locator('.nh-catalog-title').all():
+                        assert entry.get_attribute('href').startswith('artikel/')
+                        assert entry.bounding_box()['width']>0
+                    assert p.locator('.nh-colophon a[href^="mailto:"]').count()==1
                     assert p.locator('.nh-feature-title a').count()==1
                     assert p.locator('#bentuk').bounding_box()['y'] < p.locator('#sikap').bounding_box()['y']
                     assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'

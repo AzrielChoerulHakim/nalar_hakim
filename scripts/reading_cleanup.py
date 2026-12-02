@@ -1,6 +1,7 @@
 """Editorial UI cleanup shared by the static preview and VPS exporter build.
 Keep published manuscripts, real covers, article codes, links and accessible controls.
 """
+from html import escape
 import json
 import re
 from pathlib import Path
@@ -43,7 +44,24 @@ def enhance_gallery(html, path):
     return html
 
 
-def refine_landing(html):
+def landing_catalog(posts):
+    # Reuse the already validated public manuscript records from the builder.
+    # A bounded index stays useful as the collection grows; no invented titles.
+    groups = [('esai', 'Esai'), ('telaah', 'Telaah Fenomena'), ('bedah', 'Bedah Putusan atau Norma')]
+    parts = ['<div class="landing-channel-list nh-catalog">']
+    for kind, label in groups:
+        selected = sorted((p for p in posts if p['format'] == kind), key=lambda p: p['number'], reverse=True)[:2]
+        parts.append(f'<section class="nh-catalog-group" aria-labelledby="nh-catalog-{kind}"><h3 id="nh-catalog-{kind}"><a href="bentuk/{kind}/">{label}</a></h3><ul>')
+        for p in selected:
+            parts.append(f'<li><span class="nh-catalog-code">{escape(p["code"])}</span><a class="nh-catalog-title" href="artikel/{escape(p["slug"], quote=True)}/">{escape(p["title"])}</a></li>')
+        if not selected:
+            parts.append('<li>Belum ada tulisan.</li>')
+        parts.append('</ul></section>')
+    parts.append('</div>')
+    return ''.join(parts)
+
+
+def refine_landing(html, posts=()):
     # Preserve all actual manuscript text and article identifiers; make its
     # title (rather than a generic editorial label) the entry point.
     html = re.sub(r'<a class="landing-secondary" href="kirim-naskah\.html">[\s\S]*?</a>', '', html, count=1)
@@ -58,10 +76,17 @@ def refine_landing(html):
     html = html.replace('Mau baca apa?', 'Tiga bentuk tulisan')
     html = html.replace('<p>Mulai dari gagasan, peristiwa, aturan, atau putusan.</p>', '')
     html = html.replace('Punya tulisan?</h2>', 'Kirim tulisan</h2>')
+    # The masthead is the site identity. Do not repeat it in a landing-only header.
+    html = re.sub(r'<a class="landing-brand" href="index\.html" aria-label="Nalar Hakim — halaman awal">[\s\S]*?</a>', '', html, count=1)
+    if posts:
+        html = re.sub(r'<div class="landing-channel-list">[\s\S]*?</div>', lambda _: landing_catalog(posts), html, count=1)
+    html = html.replace("Tanpa Nama.<br><span>Argumen Berkata.</span>", "Nama penulis boleh disamarkan.")
+    html = html.replace("Nama, gelar, dan tempat kerja bukan syarat untuk punya pendapat. Yang kami baca adalah apa yang kamu persoalkan, alasanmu, dan sumber yang bisa diperiksa.", "Kami membaca alasan di balik pendapatmu dan sumber yang mendukungnya. Nama asli, gelar, dan tempat kerja tidak diperlukan.")
+    html = html.replace("<div class=\"landing-submission-grid\"><p>Ada putusan yang bikin kamu bertanya-tanya? Aturan yang rasanya janggal? Tulis saja. Tidak perlu CV, nama kampus, atau format jurnal.</p><ol class=\"landing-submission-steps\"><li><strong>Kirim lewat email</strong><p>Lampirkan berkas .doc atau .docx ke <a href=\"mailto:nalar.hakim77@gmail.com\">nalar.hakim77@gmail.com</a>. Kalau mau, pakai nama samaran atau Anonim.</p></li><li><strong>Kami baca</strong><p>Lazarus membaca isi dan sumbernya. Kalau perlu revisi, kita bicarakan lewat email.</p></li><li><strong>Kami kabari</strong><p>Kami kabari lewat email: diterima, perlu revisi, atau belum bisa terbit.</p></li></ol></div>", "<div class=\"landing-submission-grid nh-colophon\"><p>Kirim berkas .doc atau .docx ke <a href=\"mailto:nalar.hakim77@gmail.com\">nalar.hakim77@gmail.com</a>. Pakai nama samaran atau Anonim. Tidak perlu CV, nama kampus, atau format jurnal.</p><p>Lazarus membaca isi dan sumber naskah. Kabar penerimaan, permintaan revisi, atau penolakan disampaikan lewat email.</p></div>")
     return html
 
 
-def clean_reading_ui(html, path):
+def clean_reading_ui(html, path, posts=()):
     for pattern, replacement in RULES:
         replacement = re.sub(r'\$(\d+)', lambda m: r'\g<' + m.group(1) + '>', replacement)
         html = re.sub(pattern, replacement, html)
@@ -88,6 +113,6 @@ def clean_reading_ui(html, path):
         html = enhance_gallery(html, path)
         motion += '<link rel="stylesheet" href="preview/editorial-gallery.css">'
     if path == 'index.html':
-        html = refine_landing(html)
+        html = refine_landing(html, posts)
         motion += '<link rel="stylesheet" href="preview/landing-cover.css">'
     return html.replace('</head>', motion + '</head>', 1)

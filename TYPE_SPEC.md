@@ -5,3 +5,6 @@ Same-copy hierarchy alternatives: (1) NALAR HAKIM masthead first, thesis in seri
 
 ## Front cover revision
 Use Source Serif 4 for the cover masthead and real essay title; existing system sans for nav, metadata and reading link. Compare same-copy directions on source: (a) restrained small journal name with large article title (too little identity at first entry), (b) voice-led full-width NALAR HAKIM with legal thesis and real scale (selected), (c) density-led newspaper column with title and article both above fold (too crowded on phones). No extra font. Responsive masthead wraps naturally; 17–23px serif introduction, 19–24px supporting thesis, 27–58px feature title. Actual text: NALAR HAKIM; Hukum selalu tidak pernah selesai.; “Dapat menjelaskan” bukan izin untuk diam: menguji alasan MK tentang partisipasi publik. Rendered same-copy specimens, full font-failure and independent QA are not established by these source choices.
+
+## Compact mobile cover and catalogue
+Prior 390px rendered evidence: repeated header name and two-line masthead consumed the opening; choose compact single-line serif masthead with wrapping fallback, a larger unmodified scale, 21–30px actual article titles and 13px permanent article codes. Category titles are genuine archive links. No typography change outside landing. Current screenshot review pending.
