@@ -10,10 +10,14 @@ for p in pages:
     if 'http-equiv="refresh"' in html: continue
     count+=1
     assert not re.search(r'<script src="[^"]*preview/(motion|editorial-motion|article-transitions|nature-scene|desktop-nature)\.js',html),p
+    assert ('preview/hero-companions.js' in html) == (p == ROOT/'index.html'), p
+    if p == ROOT/'index.html':
+        assert html.count('data-theme-toggle hidden') == 1, p
+        assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
     assert '<svg class="nh-icon' not in html,p
     assert 'data-scale-replay' not in html,p
     assert 'id="gagasan"' not in html,p
     assert '<h1' in html and '<main' in html,p
     if p.parent.parent.name=='artikel':
         assert 'id="sumber-rujukan"' in html,p
-print(f'PASS: {count} public pages, ornamental motion not active; core reading landmarks remain')
+print(f'PASS: {count} public pages, gallery companions scoped to landing; core reading landmarks remain')

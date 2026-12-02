@@ -18,6 +18,7 @@ jobs:
       - name: Check preview JavaScript
         run: |
           node --check preview/search.js
+          node --check preview/hero-companions.js
           node --check scripts/reading-progress.js
           node --check scripts/mobile-balance.js
       - name: Check retired public motion and navigation

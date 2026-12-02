@@ -22,6 +22,11 @@ def clean_reading_ui(html, path):
         motion = '<script>\n' + BALANCE + '</script>'
     if path == 'beranda.html':
         html = html.replace('</div></aside></div><section class="latest-section">', '</div><aside class="nh-mobile-quote"><blockquote cite="artikel/harta-bersama-bukan-seluruhnya-warisan/">Jika hanya penghasilan yang dihitung, pekerjaan merawat keluarga yang memungkinkan seseorang bekerja mudah terabaikan.</blockquote><a href="artikel/harta-bersama-bukan-seluruhnya-warisan/">Kerja yang tidak masuk rekening: menguji pembagian harta bersama</a></aside></aside></div><section class="latest-section">', 1)
+    if path == 'index.html':
+        toggle = '<button type="button" class="theme-toggle" data-theme-toggle hidden>Terang</button>'
+        html = html.replace(toggle, '', 1).replace('</nav>', toggle + '</nav>', 1)
+        html = html.replace('Aktifkan gambar untuk satu gerak menimbang.', 'Bidang warna bertemu pada satu poros timbangan.')
+        motion += '<script src="preview/hero-companions.js" defer></script>'
     def compact_nav(match):
         nav = match.group(0)
         for full, short in (('Telaah Fenomena', 'Telaah'), ('Bedah Putusan atau Norma', 'Bedah')):

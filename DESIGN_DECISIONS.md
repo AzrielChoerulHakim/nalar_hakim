@@ -1,0 +1,17 @@
+# Nalar Hakim — Cubist gallery / quiet book
+Baseline ed6a5269090940517a66c979d3e07a35f7d4e153. Priorities: expressive public pages; quiet long-form articles; existing butterfly by day, fireflies and forest green by night; warmer light theme. No Buddhist narrative. Preserve admin, data, input fields, publication workflow, article prose and routes.
+
+## Directions considered
+- Gallery / book (selected): masthead and original balance as a cubist picture plane; real editorial quote and reading route; serif book column; finite insect choreography. Requires mobile composition review.
+- Illustrated newspaper: lead headline and thumbnail index, compressed serif hierarchy; easy scanning but diminishes signature art.
+- Case dossier: issue-first archive, tabular sans labels, document crops, native index links; useful for cases, less for essays.
+- Artist's folio: cover-first sequence, large serif captions, native scroll; visually striking but delays entry to reading.
+- Fragmented argument: side-by-side excerpts, asymmetric titles and imagery; disrupts reading and risks publisher changes.
+- Library shelf: catalogue rows, small cover spines, compact labels, search-first; useful at scale but sparse for current collection.
+- Moving balance theatre: full-screen animated stage and scroll narrative; stronger spectacle but greater mobile overlap and reading-delay risk.
+
+## Selection
+Use existing balance and insect art, not third-party artwork. Warm ivory and olive in daylight; existing dark tokens stay. Companions inhabit the landing artwork only, with finite motion on mobile/desktop. Reduced motion is static. Keep existing mobile balance and cover settling. Article typography and spacing prioritize reading. No change to original content or publisher format.
+
+## Typography
+Existing locally licensed Source Serif 4, Georgia fallback; system sans for masthead and controls. Masthead-first hierarchy selected for landing; headline-first serif for article. Article prose 19–21px, 64ch, 1.78–1.82 leading. No new fonts. Rendered type specimens and full visual release gate pending.
