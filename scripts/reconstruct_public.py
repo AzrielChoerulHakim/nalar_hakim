@@ -37,7 +37,8 @@ def reconstruct_public(html, path):
         if toc:
             html = html.replace(toc[0], '', 1).replace('<div class="article-content">',toc[0].replace(' open>','>')+'<div class="article-content">',1)
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/butterfly.css?v={VERSION}"><script src="{prefix}preview/butterfly.js?v={VERSION}" defer></script></head>',1)
-    html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/reconstruction.css?v={VERSION}"></head>',1)
+    reconstruction_version = '20261214-coverfix1' if journal else VERSION
+    html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/reconstruction.css?v={reconstruction_version}"></head>',1)
     if path == 'index.html':
         html = re.sub(r'(<a class="nh-catalog-title" href="artikel/([a-z0-9-]+)/">)', index_cover, html)
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/landing-revision.css?v=20261214-editorialfinish2"></head>',1)

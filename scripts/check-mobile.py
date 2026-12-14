@@ -52,6 +52,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
                 page.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
                 name=route.replace('/index.html','').replace('/','-').replace('.html','')
+                # Guard against a loaded cover collapsing into a zero-height wrapper.
+                if route.startswith('artikel/'):
+                    for cover in page.locator('.article-cover .story-image:has(img)').all():
+                        assert cover.evaluate("""e=>{const i=e.querySelector('img'),b=e.getBoundingClientRect(),r=i.getBoundingClientRect();return i.complete&&i.naturalWidth>0&&b.height>40&&r.height>40&&r.width>40&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&Math.abs(r.width/r.height-i.naturalWidth/i.naturalHeight)<.03}"""),(route,w,h)
                 record(page,route,w,h,page.locator('html').get_attribute('data-theme'))
                 if w in (320,390):
                     page.screenshot(path=str(OUT/f'{name}-{w}-full.png'),full_page=True,animations='disabled',timeout=30000)
