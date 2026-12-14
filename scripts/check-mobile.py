@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
                 page.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
                 name=route.replace('/index.html','').replace('/','-').replace('.html','')
-                record(page,route,w,h,'light')
+                record(page,route,w,h,page.locator('html').get_attribute('data-theme'))
                 if w in (320,390):
                     page.screenshot(path=str(OUT/f'{name}-{w}-full.png'),full_page=True,animations='disabled',timeout=30000)
                     sections=page.locator('header.landing-header,main > section,main > .home-intro,main > .hero-grid,main > .article-grid,main > .submission-layout,main > article > header,main > article > figure,main > article > .article-content > aside,main > article > .article-content > details,main > article > .article-content > section,main > article > footer,main > .related-section,body > footer')
@@ -124,25 +124,7 @@ with tempfile.TemporaryDirectory() as tmp:
             p=ctx.new_page()
             p.goto(url+'index.html')
             p.evaluate('document.fonts.ready')
-            scene=p.locator('.scale-scene')
-            beam=p.locator('.scale-balance')
-            p.wait_for_function("document.querySelector('.scale-scene').hasAttribute('data-mobile-scroll')")
-            def balance_at(f):
-                p.evaluate("""f=>{const r=document.querySelector('.scale-scene').getBoundingClientRect(),a=Math.max(0,r.top+scrollY-innerHeight*.78),b=Math.max(a+1,r.bottom+scrollY-innerHeight*.20);scrollTo(0,a+(b-a)*f)}""",f)
-                p.wait_for_timeout(150)
-                return beam.evaluate("e=>getComputedStyle(e).transform")
-            a=balance_at(.22)
-            shot(p,f'balance-scroll-{w}x{h}.png')
-            b=balance_at(.65)
-            back=balance_at(.22)
-            final=balance_at(1)
-            assert a!=b and a!='none' and a==back,(w,a,b,back)
-            assert final in ('matrix(1, 0, 0, 1, 0, 0)','none'),final
-            record(p,'index.html',w,h,'balance-settled')
-            p.emulate_media(reduced_motion='reduce')
-            p.wait_for_function("!document.querySelector('.scale-scene').hasAttribute('data-mobile-scroll')")
-            assert beam.evaluate("e=>getComputedStyle(e).transform") in ('none','matrix(1, 0, 0, 1, 0, 0)')
-            p.emulate_media(reduced_motion='no-preference')
+            assert p.locator('[data-butterfly-perch]').count()==1
             p.goto(url+'beranda.html')
             cover=p.locator('.lead-story .story-image')
             cover.scroll_into_view_if_needed()
@@ -154,7 +136,7 @@ with tempfile.TemporaryDirectory() as tmp:
             record(p,'beranda.html',w,h,'cover-settled')
             p.emulate_media(reduced_motion='reduce')
             p.wait_for_function("getComputedStyle(document.querySelector('.lead-story .story-image img')).animationName==='none'")
-            print('EDITORIAL MOTION PASS',w,h,a,b,final,flush=True)
+            print('EDITORIAL COVER MOTION PASS',w,h,flush=True)
             ctx.close()
         for w in (320,390):
             ctx=browser.new_context(viewport={'width':w,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
@@ -193,18 +175,9 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.nh-colophon a[href^="mailto:"]').count()==1
                     assert p.locator('.nh-feature-title a').count()==1
                     assert p.locator('#bentuk').bounding_box()['y'] < p.locator('#sikap').bounding_box()['y']
-                    assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
-                    assert p.locator('.scale-scene').evaluate("e=>getComputedStyle(e,'::before').display")=='none'
-                    stage=p.locator('.scale-trigger')
-                    assert 'dualisme-day.svg' in stage.evaluate("e=>getComputedStyle(e,'::before').backgroundImage")
-                    assert 'dualisme-night.svg' in stage.evaluate("e=>getComputedStyle(e,'::after').backgroundImage")
-                    assert stage.evaluate("e=>getComputedStyle(e,'::before').opacity")=='1'
-                    assert stage.evaluate("e=>getComputedStyle(e,'::after').opacity")=='0'
-                    assert stage.evaluate("""e=>{const s=e.querySelector('svg').getBoundingClientRect(),b=e.getBoundingClientRect();return Math.abs(s.width-b.width)<2&&Math.abs(s.height-b.height)<2}""")
-                    assert p.evaluate("""async()=>{const t=document.querySelector('.scale-trigger');const urls=['::before','::after'].map(s=>getComputedStyle(t,s).backgroundImage.replace(/^url\\(["']?|["']?\\)$/g,''));return (await Promise.all(urls.map(url=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src=url})))).every(Boolean)}""")
-                    p.evaluate("document.documentElement.dataset.theme='dark'")
-                    assert stage.evaluate("e=>getComputedStyle(e,'::after').opacity")=='1'
-                    p.evaluate("document.documentElement.dataset.theme='light'")
+                    assert p.locator('[data-butterfly-perch]').count()==1
+                    assert p.locator('.scale-scene').count()==0
+                    assert p.locator('[data-theme-toggle]').count()==0
                     assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
                     if w==390 and h==844:
                         assert p.locator('.landing-primary').bounding_box()['y']+p.locator('.landing-primary').bounding_box()['height']<=h
@@ -239,6 +212,8 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.header-actions details').get_attribute('open') is not None
                     p.keyboard.press('Enter')
                     assert p.locator('.header-actions details').get_attribute('open') is None
+                assert p.locator('html').get_attribute('data-surface')==('journal' if path==route else 'public')
+                assert p.locator('[data-theme-toggle]').count()==0
                 # Measure actual palette contrast for text, muted text and action text.
                 ratios=p.evaluate("""()=>{const s=getComputedStyle(document.documentElement),lum=c=>{let a=c.trim().replace(/^#/,'');if(a.length===3)a=[...a].map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(a))return null;return [0,2,4].map(i=>parseInt(a.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0)};const bg=lum(s.getPropertyValue('--bg'));return ['--text','--muted','--accent'].map(n=>{const a=lum(s.getPropertyValue(n));return a===null||bg===null?null:(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)})}""")
                 assert all(x is not None and x>=4.5 for x in ratios),ratios
@@ -255,8 +230,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert p.locator(selector).count()==count
                 p.wait_for_function("(s)=>[...document.querySelectorAll(s)].every(x=>x.complete&&x.naturalWidth>0)",arg=selector)
                 assert p.locator(selector).evaluate_all("xs=>xs.every(x=>x.getAttribute('src').includes('preview/covers/')&&x.alt==='')")
-                for theme in ('light','dark'):
-                    p.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
+                for theme in ('dark',):
+                    assert p.locator('html').get_attribute('data-theme') == theme
                     p.locator(selector).first.scroll_into_view_if_needed()
                     record(p,path,w,h,'gallery-'+theme)
                     shot(p,'gallery-'+path+'-'+str(w)+'-'+theme+'.png')
@@ -278,7 +253,7 @@ with tempfile.TemporaryDirectory() as tmp:
             p.wait_for_timeout(350)
             assert first!=butterfly.evaluate("e=>e.style.transform")
             p.wait_for_function("document.querySelector('.nature-butterfly')?.dataset.flight==='rest'",timeout=15000)
-            assert butterfly.get_attribute('data-perch-kind') in ('statue','letter','margin')
+            assert butterfly.get_attribute('data-perch-kind') in ('manuscript','letter','margin')
             assert p.locator('.nature-pause').count()==0
             def dimensions(selector):
                 return p.locator(selector).evaluate_all("xs=>xs.map(x=>[getComputedStyle(x).width,getComputedStyle(x).height,x.style.getPropertyValue('--visitor-size')])")
@@ -290,7 +265,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     p.wait_for_timeout(110)
                     assert dimensions(selector)==before, (w,selector,ratio,before,dimensions(selector))
                 # Force the exact historic bug path, where all heading and SVG perches are unavailable.
-                probe_style=p.add_style_tag(content="#landing-title,#landing-manifest-title,#landing-channels-title,#landing-invitation-title,.landing-footer-brand,[data-nature-scene] svg{display:none!important}")
+                probe_style=p.add_style_tag(content="#landing-title,#landing-manifest-title,#landing-channels-title,#landing-invitation-title,.landing-footer-brand,[data-butterfly-perch]{display:none!important}")
                 p.evaluate("window.dispatchEvent(new Event('resize'))")
                 p.wait_for_function("(s)=>[...document.querySelectorAll(s)].every(x=>x.dataset.perchKind==='margin')",arg=selector)
                 assert dimensions(selector)==before, (w,selector,'fallback',before,dimensions(selector))
@@ -300,17 +275,24 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert dimensions(selector)==before
                 print('COMPANION SIZE PASS',w,h,selector,before,flush=True)
             fixed_size_probe('.nature-butterfly')
-            p.locator('[data-theme-toggle]').click()
-            assert p.locator('.nature-butterfly').count()==1
-            p.wait_for_function("document.querySelectorAll('.nature-firefly').length===3 && !document.querySelector('.nature-butterfly')",timeout=15000)
-            assert len(set(p.locator('.nature-firefly').evaluate_all("xs=>xs.map(x=>x.style.getPropertyValue('--firefly-delay'))")))==3
-            fixed_size_probe('.nature-firefly')
+            assert p.locator('[data-theme-toggle]').count()==0
+            assert p.locator('.nature-firefly').count()==0
             p.emulate_media(reduced_motion='reduce')
             p.wait_for_function("!document.querySelector('.nature-companions')")
-            assert p.locator('.nature-pause').count()==0
             p.emulate_media(reduced_motion='no-preference')
-            p.wait_for_function("document.querySelectorAll('.nature-firefly').length===3")
+            p.wait_for_function("document.querySelectorAll('.nature-butterfly').length===1")
             p.goto(url+route)
+            p.wait_for_function("document.querySelectorAll('.nature-butterfly').length===1")
+            assert p.locator('html').get_attribute('data-theme')=='light'
+            assert p.locator('.nature-firefly').count()==0
+            before=dimensions('.nature-butterfly')
+            for ratio in (0,.2,.6,1,.3,0):
+                p.evaluate('(f)=>window.scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*f)',ratio)
+                p.wait_for_timeout(110)
+                assert dimensions('.nature-butterfly')==before
+            p.emulate_media(reduced_motion='reduce')
+            p.wait_for_function("!document.querySelector('.nature-companions')")
+            p.goto(url+'beranda.html')
             assert p.locator('.nature-companions').count()==0
             ctx.close()
         # 200% text-size stress test (explicit computed font scaling, not browser zoom).
@@ -325,24 +307,24 @@ with tempfile.TemporaryDirectory() as tmp:
                 if path in ('index.html','beranda.html',route):
                     shot(p,'text-200-'+path.replace('/','-')+'-'+str(w)+'.png')
             ctx.close()
-        # Landing-only design evidence in both themes, at all seven target widths.
+        # Landing-only design evidence in fixed Black Coral, at all seven target widths.
         for w,h in WIDTHS:
             ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce')
             p=ctx.new_page()
             p.goto(url+'index.html')
             p.evaluate('document.fonts.ready')
-            for theme in ('light','dark'):
-                p.evaluate("(t)=>document.documentElement.dataset.theme=t",theme)
+            for theme in ('dark',):
+                assert p.locator('html').get_attribute('data-theme') == theme
                 p.evaluate('window.scrollTo(0,0)')
-                record(p,'index.html',w,h,'diptych-'+theme)
-                shot(p,'diptych-'+str(w)+'x'+str(h)+'-'+theme+'.png')
+                record(p,'index.html',w,h,'manuscript-'+theme)
+                shot(p,'manuscript-'+str(w)+'x'+str(h)+'-'+theme+'.png')
                 if w in (320,390,1440):
                     data=base64.b64encode(p.screenshot(type='jpeg',quality=62,animations='disabled')).decode()
-                    label='diptych-'+str(w)+'-'+theme
+                    label='manuscript-'+str(w)+'-'+theme
                     for i in range(0,len(data),8000): print('VISUAL '+label+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
             # Fallback serif must retain the same usable page, even with the webfont unavailable.
             style=p.add_style_tag(content=".nh-landing{--reading-font:Georgia,serif!important}")
-            record(p,'index.html',w,h,'diptych-fallback')
+            record(p,'index.html',w,h,'manuscript-fallback')
             style.evaluate("e=>e.remove()")
             ctx.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.

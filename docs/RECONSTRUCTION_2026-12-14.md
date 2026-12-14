@@ -1,0 +1,3 @@
+# Black Coral / White Journal — implementation candidate
+
+Baseline `5c6a265610b51d376c722a6c08d6806bf3cf8710`; Lazarus OS `69e51defaf29bdd3b6aa9fb408a36fd3d22be479`. Isolated source branch only. Owner-approved fixed public Black Coral and white journal. Preserve original butterfly geometry/flight, data, sources and URLs; no admin or VPS deployment. New folded manuscript replaces retired scale. No new dependency or scroll mechanism. Local checkout unavailable (DNS): OS plan/release gates, Python build, Playwright, typography specimens and actual visual review remain pending; do not merge before validation. Rollback: keep main at baseline. This is not release approval.

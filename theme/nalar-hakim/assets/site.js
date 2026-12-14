@@ -18,6 +18,7 @@
     });
   }
 
+  if (!root.dataset.surface) {
   let savedTheme = 'light';
   try {
     savedTheme = localStorage.getItem('nalar-hakim-theme') === 'dark' ? 'dark' : 'light';
@@ -31,6 +32,11 @@
       try { localStorage.setItem('nalar-hakim-theme', next); } catch (_) { /* Optional preference. */ }
     });
   });
+
+  } else if (root.dataset.surface === 'journal') {
+    const toc = document.querySelector('.article-layout > .article-toc');
+    if (toc && matchMedia('(min-width: 1024px)').matches) toc.open = true;
+  }
 
   // Static pages already contain SVG icons. Apply the same treatment to links
   // produced by the article admin or legacy theme, without altering prose.
