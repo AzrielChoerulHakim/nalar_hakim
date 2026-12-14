@@ -132,13 +132,6 @@ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:h
  }
  html[data-surface="journal"] body[data-wave-ready]::before{visibility:hidden}
  html[data-surface="journal"] .nh-journal-wave{display:block}
- html[data-surface="journal"] .nh-wave-toggle{
-  display:inline-flex;align-items:center;min-height:44px;padding:0 3px;
-  font:400 12px/1.5 var(--ui-font);color:var(--muted);
-  background:none;border:0;box-shadow:none;text-decoration:underline;
-  text-underline-offset:.2em;cursor:pointer;
- }
- html[data-surface="journal"] .nh-wave-toggle[hidden]{display:none!important}
  @media(max-width:767px){
   html[data-surface="journal"] body{
    --journal-wave-width:44vw;
@@ -149,12 +142,11 @@ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:h
  @media(prefers-reduced-motion:reduce){
   html[data-surface="journal"] body[data-wave-ready]::before{visibility:visible}
   html[data-surface="journal"] .nh-journal-wave{display:none}
-  html[data-surface="journal"] .nh-wave-toggle{display:none}
  }
 }
 @media print{
  html[data-surface="journal"]{
   color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-raised:#FFFFFF;--text:#111111;--muted:#444444;--line:#CCCCCC;--control-line:#777777;--accent:#222222;--mint:#222222;--sky:#FFFFFF;
  }
- html[data-surface="journal"] body::before,html[data-surface="journal"] .nh-journal-wave,html[data-surface="journal"] .nh-wave-toggle{display:none!important}
+ html[data-surface="journal"] body::before,html[data-surface="journal"] .nh-journal-wave{display:none!important}
 }

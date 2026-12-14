@@ -3,8 +3,8 @@
 (() => {
  'use strict';
  if(document.documentElement.dataset.surface!=='journal') return;
- const body=document.body, meta=document.querySelector('.article-header .story-meta');
- if(!body||!meta) return;
+ const body=document.body;
+ if(!body) return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const narrow=matchMedia('(max-width:767px)');
  const canvas=document.createElement('canvas');
@@ -12,12 +12,8 @@
  canvas.setAttribute('aria-hidden','true');
  const ctx=canvas.getContext('2d',{alpha:true});
  if(!ctx)return;
- const toggle=document.createElement('button');
- toggle.type='button';toggle.className='nh-wave-toggle';toggle.hidden=true;
- toggle.textContent='Jeda gelombang';
- meta.append(toggle);
  body.prepend(canvas);
- let W=0,H=0,scale=1,points=[],frame=0,last=0,time=0,paused=false;
+ let W=0,H=0,scale=1,points=[],frame=0,last=0,time=0;
  const tau=Math.PI*2;
  function resize(){
   if(reduce.matches)return;
@@ -58,7 +54,7 @@
  }
  function tick(now){
   frame=0;
-  if(paused||reduce.matches||document.hidden)return;
+  if(reduce.matches||document.hidden)return;
   if(!last||now-last>=33){
    time+=last?Math.min((now-last)/1000,.10):0;
    last=now;paint();
@@ -69,15 +65,11 @@
   if(frame)cancelAnimationFrame(frame);
   frame=0;last=0;
   if(reduce.matches){
-   body.removeAttribute('data-wave-ready');toggle.hidden=true;return;
+   body.removeAttribute('data-wave-ready');return;
   }
-  toggle.hidden=false;
-  toggle.textContent=paused?'Gerakkan gelombang':'Jeda gelombang';
-  canvas.dataset.waveState=paused?'paused':'running';
   resize();
-  if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
+  if(!document.hidden)frame=requestAnimationFrame(tick);
  }
- toggle.addEventListener('click',()=>{paused=!paused;sync()});
  reduce.addEventListener('change',sync);
  narrow.addEventListener('change',sync);
  window.addEventListener('resize',resize,{passive:true});

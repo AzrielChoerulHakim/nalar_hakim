@@ -370,7 +370,7 @@ with tempfile.TemporaryDirectory() as tmp:
             record(p,'index.html',w,h,'manuscript-fallback')
             style.evaluate("e=>e.remove()")
             ctx.close()
-        # Actual motion, pause, responsive inset and reduced-motion fallback.
+        # Actual motion without a manual toggle, responsive inset and reduced-motion fallback.
         for w,h in [(320,800),(390,844),(1440,900),(844,390)]:
             ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
             p=ctx.new_page()
@@ -381,14 +381,9 @@ with tempfile.TemporaryDirectory() as tmp:
             first=wave.evaluate('e=>e.toDataURL()')
             p.wait_for_timeout(850)
             assert wave.evaluate('e=>e.toDataURL()')!=first
-            pause=p.locator('.nh-wave-toggle')
-            pause.click()
-            assert wave.get_attribute('data-wave-state')=='paused'
-            frozen=wave.evaluate('e=>e.toDataURL()')
-            p.wait_for_timeout(300)
-            assert wave.evaluate('e=>e.toDataURL()')==frozen
-            pause.click()
-            assert wave.get_attribute('data-wave-state')=='running'
+            assert p.locator('.nh-wave-toggle').count()==0
+            assert p.get_by_role('button',name='Jeda gelombang').count()==0
+            assert p.get_by_role('button',name='Gerakkan gelombang').count()==0
             p.locator('.article-content').scroll_into_view_if_needed()
             record(p,route,w,h,'wave-motion')
             data=base64.b64encode(p.screenshot(type='jpeg',quality=58)).decode()

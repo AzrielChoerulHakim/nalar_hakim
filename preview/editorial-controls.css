@@ -2,7 +2,7 @@
    A command is an editorial annotation, not a colored product card.
    Scope only public publication documents; preserve native semantics. */
 @media screen {
- html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle),
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit),
  html[data-surface] #preview-search .search-submit{
   display:inline-flex;align-items:center;justify-content:flex-start;
   min-height:44px;min-width:44px;max-width:100%;width:auto;
@@ -13,14 +13,14 @@
   text-underline-offset:.28em;white-space:normal;overflow-wrap:anywhere;
   cursor:pointer;filter:none;transform:none;transition:none;
  }
- html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle):hover,
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit):hover,
  html[data-surface] #preview-search .search-submit:hover{
   background:transparent;color:var(--text);border:0;box-shadow:none;filter:none;
  }
- html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.search-submit,.nh-wave-toggle)[hidden]{
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.search-submit)[hidden]{
   display:none!important;
  }
- html[data-surface] body :is(.copy-button,.search-submit,.editorial-button,.nh-wave-toggle):disabled{
+ html[data-surface] body :is(.copy-button,.search-submit,.editorial-button):disabled{
   opacity:.55;cursor:default;
  }
  html[data-surface] body .editorial-button.secondary{
@@ -31,7 +31,6 @@
   gap:4px clamp(15px,2.5vw,30px);
  }
  html[data-surface] body .site-footer .copy-button{justify-self:start}
- html[data-surface] body .nh-wave-toggle{font-size:12px;color:var(--muted);font-weight:400}
  /* One unobtrusive native search disclosure; the opened surface is opaque
     for legibility over the publication, with no boxed or floating-card look. */
  html[data-surface] .header-actions > details > summary{
@@ -85,7 +84,7 @@
   flex:0 0 auto;justify-content:center;min-width:44px;min-height:44px;
   padding-inline:5px;max-width:42%;text-align:center;
  }
- html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle):focus-visible,
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit):focus-visible,
  html[data-surface] .header-actions > details > summary:focus-visible,
  html[data-surface] .search-form input[type="search"]:focus-visible{
   outline:2px solid var(--accent);outline-offset:3px;
