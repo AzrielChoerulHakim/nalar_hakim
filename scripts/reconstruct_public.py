@@ -39,7 +39,7 @@ def reconstruct_public(html, path):
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/butterfly.css?v={VERSION}"><script src="{prefix}preview/butterfly.js?v={VERSION}" defer></script></head>',1)
     html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/reconstruction.css?v={VERSION}"></head>',1)
     if journal:
-        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/journal-reading.css?v=20261214-living1"><script src="{prefix}preview/journal-notes.js?v=20261214-living1" defer></script></head>',1)
+        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/journal-reading.css?v=20261214-reading2"></head>',1)
     if path == 'index.html':
         html = re.sub(r'(<a class="nh-catalog-title" href="artikel/([a-z0-9-]+)/">)', index_cover, html)
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/landing-revision.css?v=20261214-editorialfinish2"></head>',1)
