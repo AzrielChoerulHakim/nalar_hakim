@@ -13,6 +13,7 @@ from site_config import SITE, SITE_PATH
 from styles import build_styles
 from icons import render_navigation_icons
 from reading_cleanup import clean_reading_ui
+from reconstruct_public import reconstruct_public
 from editorial_pages import FORMATS, form_links, invitation, about_page, submission_page, policy_page
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -236,6 +237,7 @@ for written in WRITTEN:
  html=render_navigation_icons(dest.read_text(encoding='utf-8'))
  if not re.search(r'http-equiv="refresh"',html):
   html=clean_reading_ui(html,written,POSTS if written == 'index.html' else ())
+  html=reconstruct_public(html,written)
  html=re.sub(r'((?:href|src)=")([^"?]+\.(?:css|js|svg|webp))(")',version_asset,html)
  dest.write_text(html,encoding='utf-8')
 print(f'Built {len(WRITTEN)} HTML pages, {len(POSTS)} articles, search index and sitemap')

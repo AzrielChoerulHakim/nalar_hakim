@@ -12,9 +12,15 @@ for p in pages:
     assert not re.search(r'<script src="[^"]*preview/(motion|editorial-motion|article-transitions|nature-scene|desktop-nature)\.js',html),p
     assert ('preview/hero-companions.js' in html) == (p == ROOT/'index.html'), p
     assert ('preview/hero-companions.css' in html) == (p == ROOT/'index.html'), p
+    journal = p.parent.parent.name=='artikel'
+    assert ('data-surface="journal"' if journal else 'data-surface="public"') in html,p
+    assert ('data-theme="light"' if journal else 'data-theme="dark"') in html,p
+    assert 'data-theme-toggle' not in html,p
+    assert 'preview/reconstruction.css' in html,p
+    assert ('preview/butterfly.js' in html) == journal,p
     if p == ROOT/'index.html':
         assert 'nature-pause' not in html, p
-        assert html.count('data-theme-toggle hidden') == 1, p
+        assert 'data-butterfly-perch' in html and 'scale-scene' not in html,p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
     assert ('preview/editorial-gallery.css' in html) == (p in (ROOT/'index.html', ROOT/'beranda.html')), p
     if p == ROOT/'index.html':
@@ -47,12 +53,10 @@ assert not re.search(r'v\.size\s*=',engine), 'No target-driven resize'
 assert 'nature-pause' not in engine and 'nature-pause' not in styles, 'No unused pause UI'
 print('PASS: fixed companion body dimensions and retired pause control')
 
-# Art is landing-scoped, static, and in the original scale's coordinate space.
-from xml.etree import ElementTree
-for variant in ('day','night'):
-    art=ROOT/f'preview/art/dualisme-{variant}.svg'
-    root=ElementTree.parse(art).getroot()
-    assert root.attrib.get('viewBox')=='0 0 560 500', art
-    assert not any(node.tag.endswith('script') for node in root.iter()), art
-    assert f'dualisme-{variant}.svg' in (ROOT/'preview/landing-cover.css').read_text(), art
-print('PASS: original-scale diptych, no executable artwork')
+# Both engines must spawn one butterfly with stable size; retired art remains unreferenced.
+for name in ('hero-companions.js','butterfly.js'):
+    src=(ROOT/'preview'/name).read_text()
+    assert 'const count=1;' in src and "const kind='butterfly';" in src
+    assert src.count("style.setProperty('--visitor-size'")==1
+    assert '#EC796B' in src and not re.search(r'v\.size\s*=',src)
+print('PASS: fixed Black Coral / White Journal route contract')
