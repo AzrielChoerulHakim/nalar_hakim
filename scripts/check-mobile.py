@@ -180,6 +180,12 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.landing-hero-statement > span').count()==2
                     assert p.locator('.landing-hero-statement > em').inner_text()=='selesai.'
                     assert p.locator('.landing-hero-stage[data-nature-scene]').count()==1
+                    assert p.locator('.nh-opening-image').count()==1
+                    assert p.locator('.nh-opening-image').evaluate('e=>e.complete&&e.naturalWidth>0')
+                    assert p.locator('.nh-opening-art').evaluate('e=>getComputedStyle(e).pointerEvents')=='none'
+                    assert p.locator('.nh-opening-image').evaluate('e=>getComputedStyle(e).animationName')=='none'
+                    assert p.locator('.nh-index-cover').count()>=3
+                    assert p.locator('.nh-index-cover').evaluate_all('xs=>xs.every(e=>e.complete&&e.naturalWidth>0)')
                     assert p.locator('[data-theme-toggle]').count()==0
                     assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
                     if w==390 and h==844:

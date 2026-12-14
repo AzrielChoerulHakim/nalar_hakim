@@ -3,14 +3,16 @@
     "name": "Nalar Hakim",
     "audience": "Pembaca esai, telaah dan bedah hukum",
     "readerJobs": [
-      "Mengetahui posisi dalam artikel panjang tanpa kehilangan fokus"
+      "Mengetahui posisi dalam artikel panjang tanpa kehilangan fokus",
+      "Memasuki galeri karya terbit dan mengenali identitas visual publikasi"
     ],
     "constraints": [
       "mobile only",
       "no new SVG",
       "native scroll",
       "no hidden prose",
-      "Retired ornamental CSS excluded from active public bundles"
+      "Retired ornamental CSS excluded from active public bundles",
+      "Opening depth confined to real published artwork; text and navigation stationary"
     ],
     "baseline": "semantic-document"
   },
@@ -23,6 +25,15 @@
       "tags": [
         "long-form-content",
         "verified-sections"
+      ]
+    },
+    {
+      "id": "source-02",
+      "claim": "Actual published cubist cover reused as the opening environment.",
+      "source": "preview/covers/harta-bersama-bukan-seluruhnya-warisan.webp at abe92e96d27b11a3facbf258f12a0262ca3cabcd",
+      "status": "verified",
+      "tags": [
+        "licensed-media"
       ]
     }
   ],
@@ -48,21 +59,39 @@
         "reducedMotion": "Rail hidden; no text movement.",
         "mobile": "3px at top, no pointer events; disabled on desktop."
       }
+    },
+    {
+      "systemId": "depth-parallax-theatre",
+      "why": "The actual published painting is the foreground visual of an editorial gallery, and bounded relative depth separates it from the live headline during the transition to the publication spread.",
+      "readerBenefit": "A continuous entrance to the published work without slowing or trapping scrolling.",
+      "implementation": "Native CSS view timeline on the opening section; transform-only image, 1.025 to 1.14 scale and 0 to 9% translation on desktop; no new JavaScript.",
+      "stateSource": "Opening section viewport exit progress.",
+      "sourceBasis": "docs-reviewed",
+      "sourceDescription": "Lazarus Scroll Director S09 native view timeline recipe; no third-party code or media.",
+      "evidenceIds": [
+        "source-02"
+      ],
+      "nonTransferable": [
+        "reference visual style",
+        "reference assets"
+      ],
+      "rejectionConsidered": "Rejected pinned scrolling and horizontal galleries because they interrupt reading.",
+      "fallback": {
+        "noJs": "Complete static artwork, text and navigation.",
+        "reducedMotion": "Static image, no animation or transform.",
+        "mobile": "Static top crop with dark lower gradient."
+      }
     }
   ],
   "rejectedAlternatives": [
-    {
-      "systemId": "depth-parallax-theatre",
-      "reason": "Decorative movement does not help legal reading."
-    },
     {
       "systemId": "typographic-disclosure",
       "reason": "No delay or hidden words permitted."
     }
   ],
   "qa": {
-    "reviewedCommit": "90721ea1edef780fba345aed90dc56f8da1a61b9",
-    "environment": "Chromium 141.0.7390.37, prior audit; new commit requires fresh evidence.",
+    "reviewedCommit": "abe92e96d27b11a3facbf258f12a0262ca3cabcd",
+    "environment": "Prior CI Chromium baseline; fresh cinematic evidence pending.",
     "checks": []
   }
 }

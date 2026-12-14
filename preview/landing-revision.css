@@ -84,3 +84,66 @@ html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var
  html[data-surface="public"] .nh-landing .landing-manifest h2{font-size:clamp(39px,10.6vw,58px)}
 }
 }
+
+/* CINEMATIC EDITION: the real published cubist painting is the environment.
+   Layered pigment, one native scroll-depth effect, and uninterrupted native text.
+   No external media, new artwork, loading interstitial or rewritten butterfly. */
+@media screen {
+ html[data-surface="public"] .nh-landing .landing-header{position:relative;z-index:2;border-bottom-color:#5B3631}
+ html[data-surface="public"] .nh-landing .landing-hero.landing-shell{width:100%;max-width:none;margin:0;overflow:hidden;overflow:clip;isolation:isolate;background:#0B0B0B;view-timeline-name:--nh-opening;view-timeline-axis:block}
+ html[data-surface="public"] .nh-landing .landing-hero-stage{position:relative;isolation:isolate;min-height:min(790px,calc(100svh - 70px));display:flex;align-items:center;padding:clamp(46px,6vw,100px) max(clamp(22px,5vw,76px),calc((100% - 1480px)/2)) clamp(56px,6vw,94px)}
+ html[data-surface="public"] .nh-landing .nature-hero-copy{position:relative;z-index:1;display:block;width:min(100%,880px);min-width:0}
+ .nh-opening-art{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;margin:0;background:#0B0B0B}
+ .nh-opening-art::before{content:"";position:absolute;inset:0 0 0 32%;background:#EC796B}
+ .nh-opening-image{position:absolute;right:0;top:0;width:72%;height:100%;max-width:none;display:block;object-fit:cover;object-position:57% 50%;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;transform-origin:60% 48%;transform:scale(1.025)}
+ .nh-opening-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B0B0B 0%,#0B0B0B 21%,rgba(11,11,11,.98) 29%,rgba(11,11,11,.87) 45%,rgba(11,11,11,.58) 58%,rgba(11,11,11,.16) 80%,rgba(11,11,11,.03) 100%),linear-gradient(0deg,#0B0B0B 0%,rgba(11,11,11,.84) 7%,transparent 36%,transparent 80%,rgba(11,11,11,.26) 100%)}
+ html[data-surface="public"] .nh-landing .landing-hero h1{margin:0 0 clamp(32px,4.6vw,68px);font-size:clamp(18px,1.65vw,25px);color:#F3EEE9}
+ html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(64px,8.5vw,126px);line-height:.99;letter-spacing:-.06em;color:#F3EEE9;max-width:100%;text-shadow:0 2px 28px rgba(11,11,11,.28)}
+ html[data-surface="public"] .nh-landing .landing-hero-statement>span:nth-child(2){margin-inline-start:0}
+ html[data-surface="public"] .nh-landing .landing-hero-statement>em{text-align:left;margin-inline-start:clamp(34px,7vw,108px);color:#F49B8E}
+ html[data-surface="public"] .nh-landing .landing-hero-caption{margin:clamp(28px,4vw,54px) 0 0;max-width:37ch;color:#E3D8D0;font-size:clamp(17px,1.5vw,21px)}
+ html[data-surface="public"] .nh-landing .landing-hero-actions{margin:18px 0 0}
+ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary{color:#F3EEE9;background:#A94438;border:1px solid #A94438;padding:12px 22px;min-height:48px;font-weight:600}
+ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:hover{background:#EC796B;color:#0B0B0B;border-color:#EC796B}
+ .nh-hero-perch{top:24%;right:16%;z-index:1}
+ /* The opening artwork dissolves into the same black as the real editorial spread. */
+ html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art){position:relative;margin-top:0;padding-top:clamp(44px,7vw,100px);border-top:0;align-items:center}
+ html[data-surface="public"] .nh-landing .quote-portal .nh-quote-art img{object-fit:contain}
+ html[data-surface="public"] .nh-landing .quote-portal-copy .quote-portal-source{border-top:1px solid var(--accent);padding-top:15px;display:block}
+ /* A browsable exhibition index: every thumbnail is the cover of its own real text. */
+ html[data-surface="public"] .nh-landing .nh-catalog-group li:has(.nh-index-cover){display:grid;grid-template-columns:112px minmax(76px,.27fr) minmax(0,1fr);grid-template-rows:auto;gap:18px;align-items:center;padding-block:18px}
+ html[data-surface="public"] .nh-landing .nh-index-cover{display:block;grid-column:1;grid-row:1;width:112px;height:auto;max-width:100%;aspect-ratio:4/3;object-fit:cover}
+ html[data-surface="public"] .nh-landing li:has(.nh-index-cover) .nh-catalog-code{grid-column:2;grid-row:1}
+ html[data-surface="public"] .nh-landing li:has(.nh-index-cover) .nh-catalog-title{grid-column:3;grid-row:1}
+ html[data-surface="public"] .nh-landing .nh-catalog-title:hover{color:var(--accent)}
+ html[data-surface="public"] .nh-landing .landing-manifest{background:#EC796B}
+ @supports (animation-timeline: view()) {
+  @media (min-width:900px) and (prefers-reduced-motion:no-preference) {
+   .nh-opening-image{animation:nh-opening-depth 1s linear both;animation-timeline:--nh-opening;animation-range:exit 0% exit 100%}
+   @keyframes nh-opening-depth{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(0,9%,0) scale(1.14)}}
+  }
+ }
+ @media(max-width:899px){
+  html[data-surface="public"] .nh-landing .landing-hero-stage{min-height:0;display:block;padding:35px clamp(18px,5vw,60px) 44px}
+  .nh-opening-art{height:clamp(270px,51vw,460px)}
+  .nh-opening-art::before{inset:0}
+  .nh-opening-image{width:100%;height:100%;object-position:55% 42%;transform:none}
+  .nh-opening-art::after{background:linear-gradient(180deg,rgba(11,11,11,.82) 0%,rgba(11,11,11,.22) 26%,rgba(11,11,11,.32) 44%,rgba(11,11,11,.92) 75%,#0B0B0B 100%),linear-gradient(90deg,rgba(11,11,11,.18),transparent 70%)}
+  html[data-surface="public"] .nh-landing .landing-hero h1{margin-bottom:clamp(116px,24vw,230px)}
+  html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(42px,10vw,91px);line-height:1.02;letter-spacing:-.058em}
+  html[data-surface="public"] .nh-landing .landing-hero-statement>em{margin-inline-start:12%;margin-top:4px}
+  html[data-surface="public"] .nh-landing .landing-hero-caption{margin-top:24px}
+  .nh-hero-perch{top:22%;right:12%}
+  html[data-surface="public"] .nh-landing .nh-catalog-group li:has(.nh-index-cover){grid-template-columns:82px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 14px;align-items:start;padding-block:15px}
+  html[data-surface="public"] .nh-landing .nh-index-cover{width:82px;grid-row:1/span 2}
+  html[data-surface="public"] .nh-landing li:has(.nh-index-cover) .nh-catalog-code{grid-column:2;grid-row:1}
+  html[data-surface="public"] .nh-landing li:has(.nh-index-cover) .nh-catalog-title{grid-column:2;grid-row:2}
+ }
+ @media(max-width:359px){
+  html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(36px,11.7vw,43px)}
+  html[data-surface="public"] .nh-landing .nh-catalog-group li:has(.nh-index-cover){grid-template-columns:64px minmax(0,1fr)}
+  html[data-surface="public"] .nh-landing .nh-index-cover{width:64px}
+ }
+ @media(prefers-reduced-motion:reduce){.nh-opening-image{animation:none!important;transform:none!important}}
+}
+@media print{.nh-opening-art,.nh-index-cover{display:none!important}}

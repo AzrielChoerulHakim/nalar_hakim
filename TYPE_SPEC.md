@@ -19,3 +19,7 @@ Keep locally licensed Source Serif 4. Public opening thesis dominant, compact ma
 
 ## Landing-only — unfinished sentence
 Keep existing licensed Source Serif 4 and existing UI sans. Three explicit semantic fragments of the original sentence, desktop type 48–158px with 0.98 leading, mobile 38–68px with 1.04 leading, natural wrapping for text resize. Use italic coral only for the concluding word. Compare previous side-by-side image/statement against the new thesis-dominant cover; this is a scoped revision, not a new direction or font pairing. Journal typography is unchanged. Verify 320px, 390px, desktop, spacing, font fallback, and 200% text stress in CI.
+
+
+## Cinematic opening — scoped typography
+Same licensed Source Serif 4 and UI sans. Rejected all-type layout after rendered comparison; live text over a bounded dark pigment field. Desktop 64–126px headline, mobile 36–91px with original sentence fragments and coral final word; fallback uses existing Georgia stack. Art is separate and decorative, not text rasterization. Native wrap, visible action, 200% and text-spacing regressions required. Journal unchanged.

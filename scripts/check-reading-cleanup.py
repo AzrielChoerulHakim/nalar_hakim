@@ -25,6 +25,9 @@ for p in pages:
         assert 'class="landing-hero-stage" data-nature-scene' in html,p
         assert '<span>Hukum selalu</span> <span>tidak pernah</span> <em>selesai.</em>' in html,p
         assert 'preview/landing-revision.css' in html,p
+        assert html.count('class="nh-opening-image"')==1,p
+        assert 'fetchpriority="high"' in html,p
+        assert html.count('class="nh-index-cover"')>=3,p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
     assert ('preview/editorial-gallery.css' in html) == (p in (ROOT/'index.html', ROOT/'beranda.html')), p
     if p == ROOT/'index.html':
