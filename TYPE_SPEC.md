@@ -27,3 +27,7 @@ Same licensed Source Serif 4 and UI sans. Rejected all-type layout after rendere
 
 ## White Journal comfort revision
 Retain Source Serif 4 local OFL and Georgia fallback, existing UI sans. 20px/1.78 on desktop, 18px/1.75 on mobile, <=690px prose measure, left alignment, no justification. Title 27–44px depending viewport; compact byline 14px and dates 13px. True section headings 24–30px, notes/source prose 17px, source titles 17px. Keep marker inline without changing text or anchor. Three historical hierarchy options are not new rendered specimens; current task is scoped reading comfort. Current commit requires browser QA, text spacing/200% reflow, contrast, native TOC and citation navigation and independent review.
+
+
+## Living Journal — rhythm within the existing manuscript
+Retain 20/18px body, 1.78/1.75 line height and <=690px measure. Thesis uses actual paragraph at 22–28px/1.48, body starts with a single drop cap; real h2 argument transitions use restrained coral rule and spaced hierarchy, existing blockquotes use serif italic. No content selection by AI and no duplicated pullquotes. Source notes use 16–17px with source link and 44px close/return actions; TOC active state communicates actual position. Original reference text, titles, anchors and meaning remain. Verify real screenshots and spacing/zoom/fallback before release.

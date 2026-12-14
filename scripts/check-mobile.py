@@ -240,10 +240,24 @@ with tempfile.TemporaryDirectory() as tmp:
                     destination=jump.get_attribute('href')
                     jump.click()
                     assert p.locator(destination).count()==1
-                    marker=p.locator('.reference-marker a').first
+                    marker=p.locator('.article-content sup a[href^="#rujukan-"]').first
                     ref=marker.get_attribute('href')
-                    marker.click()
                     assert p.locator(ref).count()==1
+                    marker.click()
+                    note=p.locator('.nh-inline-source')
+                    assert note.is_visible()
+                    assert marker.get_attribute('aria-expanded')=='true'
+                    assert note.locator('.nh-inline-source-title').inner_text().strip()==p.locator(ref+' > a').first.inner_text().strip()
+                    assert note.locator('.nh-inline-source-full').get_attribute('href')==ref
+                    assert p.locator('.nh-inline-source').count()==1
+                    assert p.locator(ref).count()==1
+                    note.locator('button').press('Escape')
+                    assert not note.is_visible()
+                    assert marker.evaluate('e=>document.activeElement===e')
+                    marker.click()
+                    note.locator('.nh-inline-source-full').click()
+                    assert p.evaluate('location.hash')==ref
+                    assert not note.is_visible()
                     back=p.locator(ref+' .reference-return').first
                     if back.count():
                         back.click()
@@ -382,6 +396,32 @@ with tempfile.TemporaryDirectory() as tmp:
             style=p.add_style_tag(content=".nh-landing{--reading-font:Georgia,serif!important}")
             record(p,'index.html',w,h,'manuscript-fallback')
             style.evaluate("e=>e.remove()")
+            ctx.close()
+        # Both historical citation formats must work, including no-JS fallback.
+        for article_route in [x for x in PAGES if x.startswith('artikel/')]:
+            ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
+            p=ctx.new_page()
+            p.goto(url+article_route)
+            mark=p.locator('.article-content sup a[href^="#rujukan-"]').first
+            target=mark.get_attribute('href')
+            mark.click()
+            assert p.locator('.nh-inline-source').is_visible()
+            assert p.locator('.nh-inline-source-title').get_attribute('href')==p.locator(target+' > a').first.evaluate('e=>e.href')
+            p.locator('.nh-inline-source button').click()
+            assert not p.locator('.nh-inline-source').is_visible()
+            heading=p.locator('.article-content > h2[id^="bagian-"]').first
+            heading.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+            p.wait_for_function("document.querySelector('.article-toc a[aria-current=location]')?.getAttribute('href') === '#'+document.querySelector('.article-content > h2[id^=bagian-]').id")
+            record(p,article_route,390,844,'living-journal')
+            ctx.close()
+            ctx=browser.new_context(viewport={'width':320,'height':800},java_script_enabled=False)
+            p=ctx.new_page()
+            p.goto(url+article_route)
+            mark=p.locator('.article-content sup a[href^="#rujukan-"]').first
+            target=mark.get_attribute('href')
+            mark.click()
+            assert p.evaluate('location.hash')==target
+            assert p.locator(target).count()==1 and p.locator('.nh-inline-source').count()==0
             ctx.close()
         # Reading-only evidence at the exact revision, including the lower manuscript.
         for w,h in [(320,800),(390,844),(1440,900)]:

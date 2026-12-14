@@ -186,3 +186,93 @@
   html[data-surface="journal"] .argument-frame dd{font-size:17px}
  }
 }
+
+/* Living Journal — rhythm comes from the manuscript's own hierarchy.
+   Opening thesis, narrative entrance, argumentative sections, original sources.
+   Never manufacture a quote, repeat prose for decoration or alter the editor. */
+@media screen{
+ html[data-surface="journal"] .article-content .argument-frame{
+  padding-top:24px;margin-bottom:35px;border-top:1px solid var(--accent);
+ }
+ html[data-surface="journal"] .article-content .argument-frame>p{
+  font:400 clamp(22px,2.05vw,28px)/1.48 var(--reading-font);
+  letter-spacing:-.012em;color:var(--text);margin:0 0 24px;text-wrap:pretty;
+ }
+ html[data-surface="journal"] .article-content .argument-frame>.eyebrow{
+  margin-bottom:13px;
+ }
+ html[data-surface="journal"] .article-content .article-summary{
+  padding-top:17px;margin-bottom:38px;
+ }
+ html[data-surface="journal"] .article-content>p:first-of-type::first-letter{
+  float:left;font:500 3.25em/.82 var(--reading-font);
+  color:var(--accent);margin:.12em .12em 0 0;
+ }
+ html[data-surface="journal"] .article-content>h2[id^="bagian-"]{
+  margin-block:1.95em .62em;font-weight:500;
+  color:var(--text);max-width:30ch;
+ }
+ html[data-surface="journal"] .article-content>h2[id^="bagian-"]::before{
+  content:"";display:block;width:1.5em;height:1px;background:var(--accent);margin-bottom:.6em;
+ }
+ html[data-surface="journal"] .article-content>h2[id^="bagian-"]+p{
+  margin-top:0;
+ }
+ html[data-surface="journal"] .article-content blockquote{
+  margin:1.7em 0;padding:0 0 0 1em;border-color:var(--accent);
+ }
+ html[data-surface="journal"] .article-content blockquote p{
+  color:var(--text);font:italic 400 1.14em/1.55 var(--reading-font);
+ }
+ /* Old and current citation markup share presentation; original hrefs remain. */
+ html[data-surface="journal"] .article-content sup:has(>a[href^="#rujukan-"]){
+  font:500 .72em/0 var(--ui-font);vertical-align:super;white-space:nowrap;
+ }
+ html[data-surface="journal"] .article-content sup>a[href^="#rujukan-"]{
+  display:inline;min-width:0;min-height:0;padding:2px 3px;font:inherit;line-height:0;
+  color:var(--accent);text-decoration:underline;text-underline-offset:.17em;
+ }
+ html[data-surface="journal"] .article-content sup>a[aria-expanded="true"]{
+  color:var(--text);text-decoration-thickness:2px;
+ }
+ html[data-surface="journal"] .article-toc a[aria-current="location"]{
+  color:var(--accent);font-weight:600;text-decoration-color:currentColor;
+ }
+ /* Open, in-flow marginal note: follows the actual paragraph on every screen.
+    No floating panel, card, backdrop or collision with the existing butterfly. */
+ html[data-surface="journal"] .article-content .nh-inline-source{
+  position:relative;margin:0 0 1.25em;padding:0 0 0 17px;
+  border:0;border-inline-start:2px solid var(--accent);background:transparent;
+  box-shadow:none;min-width:0;overflow-wrap:anywhere;color:var(--text);
+  font:400 17px/1.65 var(--reading-font);
+ }
+ html[data-surface="journal"] .nh-inline-source[hidden]{display:none!important}
+ html[data-surface="journal"] .nh-inline-source-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font:600 13px/1.5 var(--ui-font);color:var(--accent);
+ }
+ html[data-surface="journal"] .nh-inline-source-head button{
+  font:500 13px/1.5 var(--ui-font);min-height:44px;min-width:44px;
+  padding:4px 0;background:transparent;color:var(--accent);border:0;
+  text-decoration:underline;cursor:pointer;box-shadow:none;
+ }
+ html[data-surface="journal"] .nh-inline-source-title{
+  display:inline;font:600 18px/1.5 var(--reading-font);color:var(--text);
+  text-decoration:underline;text-decoration-color:var(--accent);overflow-wrap:anywhere;
+ }
+ html[data-surface="journal"] .article-content .nh-inline-source p{
+  margin:8px 0 0;font:inherit;color:var(--muted);
+ }
+ html[data-surface="journal"] .nh-inline-source-full{
+  display:inline-flex;align-items:center;min-height:44px;
+  color:var(--accent);font:400 13px/1.5 var(--ui-font);text-decoration:underline;
+ }
+ @media(max-width:767px){
+  html[data-surface="journal"] .article-content .argument-frame>p{font-size:22px;line-height:1.48}
+  html[data-surface="journal"] .article-content>h2[id^="bagian-"]{margin-block:1.6em .6em}
+  html[data-surface="journal"] .article-content>p:first-of-type::first-letter{font-size:2.8em}
+  html[data-surface="journal"] .article-content .nh-inline-source{padding-inline-start:12px;font-size:16px}
+  html[data-surface="journal"] .nh-inline-source-title{font-size:17px}
+ }
+}
+@media print{.nh-inline-source{display:none!important}}

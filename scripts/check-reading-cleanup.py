@@ -19,6 +19,7 @@ for p in pages:
     assert 'preview/reconstruction.css' in html,p
     assert ('preview/butterfly.js' in html) == journal,p
     assert ('preview/journal-reading.css' in html) == journal,p
+    assert ('preview/journal-notes.js' in html) == journal,p
     if p == ROOT/'index.html':
         assert 'nature-pause' not in html, p
         assert 'data-butterfly-perch' in html and 'scale-scene' not in html,p
