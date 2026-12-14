@@ -193,6 +193,17 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.nh-index-cover').evaluate_all('xs=>xs.every(e=>e.complete&&e.naturalWidth>0)')
                     assert p.locator('[data-theme-toggle]').count()==0
                     assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
+                    # Open editorial controls: no filled rectangle and no displaced CTA.
+                    primary=p.locator('.landing-primary')
+                    assert primary.evaluate("e=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
+                    assert primary.evaluate("e=>getComputedStyle(e).boxShadow")=='none'
+                    assert primary.bounding_box()['height']>=44
+                    assert abs(primary.bounding_box()['x']-p.locator('.landing-hero-caption').bounding_box()['x'])<=2
+                    primary.click(trial=True)
+                    assert p.locator('.nh-quote-art').evaluate("e=>getComputedStyle(e).borderTopWidth")=='0px'
+                    assert p.locator('#sikap').evaluate("e=>getComputedStyle(e).color")=='rgb(235, 228, 223)'
+                    assert p.locator('#sikap h2').evaluate("e=>getComputedStyle(e).color")=='rgb(236, 121, 107)'
+
                     if w==390 and h==844:
                         assert p.locator('.landing-primary').bounding_box()['y']+p.locator('.landing-primary').bounding_box()['height']<=h
                     continue
@@ -336,6 +347,15 @@ with tempfile.TemporaryDirectory() as tmp:
                     data=base64.b64encode(p.screenshot(type='jpeg',quality=62,animations='disabled')).decode()
                     label='manuscript-'+str(w)+'-'+theme
                     for i in range(0,len(data),8000): print('VISUAL '+label+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
+            if w in (320,390,1440):
+                for section_name,selector in [('feature','.quote-portal'),('catalog','#bentuk'),('stance','#sikap'),('colophon','#kirim'),('closing','.landing-footer')]:
+                    p.locator(selector).evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                    p.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
+                    p.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
+                    data=base64.b64encode(p.screenshot(type='jpeg',quality=48,animations='disabled')).decode()
+                    label='finish-'+section_name+'-'+str(w)
+                    for i in range(0,len(data),8000): print('VISUAL '+label+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
+                p.evaluate('window.scrollTo(0,0)')
             # Fallback serif must retain the same usable page, even with the webfont unavailable.
             style=p.add_style_tag(content=".nh-landing{--reading-font:Georgia,serif!important}")
             record(p,'index.html',w,h,'manuscript-fallback')
