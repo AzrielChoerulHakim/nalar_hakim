@@ -394,6 +394,7 @@ with tempfile.TemporaryDirectory() as tmp:
             data=base64.b64encode(p.screenshot(type='jpeg',quality=58)).decode()
             for k in range(0,len(data),8000): print('VISUAL wave-'+str(w)+' '+str(k//8000)+' '+data[k:k+8000],flush=True)
             p.emulate_media(reduced_motion='reduce')
+            p.wait_for_function("!document.body.hasAttribute('data-wave-ready')")
             assert not wave.is_visible()
             assert p.locator('body').get_attribute('data-wave-ready') is None
             ctx.close()
@@ -425,6 +426,46 @@ with tempfile.TemporaryDirectory() as tmp:
         assert p.locator('#donasi .wallet-address').count()==3
         assert all(x.is_visible() for x in p.locator('#donasi .wallet-address').all())
         ctx.close()
+        # Editorial action states and real search submission at narrow, wide and short sizes.
+        for w,h in [(320,800),(390,844),(1440,900),(844,390)]:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce')
+            p=ctx.new_page()
+            p.goto(url+'beranda.html')
+            summary=p.locator('.header-actions details > summary')
+            summary.focus()
+            assert summary.evaluate("e=>getComputedStyle(e).outlineStyle==='solid'")
+            summary.press('Enter')
+            form=p.locator('.header-actions .search-form')
+            assert form.is_visible()
+            field=form.locator('input')
+            button=form.locator('button')
+            assert field.evaluate("e=>{let s=getComputedStyle(e);return s.borderTopWidth==='0px'&&s.borderLeftWidth==='0px'&&s.borderBottomWidth==='1px'&&s.backgroundColor==='rgba(0, 0, 0, 0)'}")
+            assert button.evaluate("e=>{let s=getComputedStyle(e);return s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.borderTopWidth==='0px'&&s.textDecorationLine.includes('underline')}")
+            assert field.bounding_box()['height']>=44 and button.bounding_box()['height']>=44
+            field.fill('harta')
+            record(p,'beranda.html',w,h,'editorial-search-open')
+            data=base64.b64encode(p.screenshot(type='jpeg',quality=58)).decode()
+            for k in range(0,len(data),8000): print('VISUAL controls-search-open-'+str(w)+' '+str(k//8000)+' '+data[k:k+8000],flush=True)
+            button.click()
+            p.wait_for_url('**/cari.html?q=harta')
+            p.wait_for_function("document.querySelector('#search-results').innerText.includes('Kerja yang tidak masuk rekening')")
+            main=p.locator('#preview-search')
+            assert main.evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'")
+            assert main.locator('input').evaluate("e=>getComputedStyle(e).borderBottomWidth==='1px'")
+            assert main.locator('button').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
+            main.locator('input').fill('harta')
+            main.locator('input').press('Enter')
+            record(p,'cari.html',w,h,'editorial-search-results')
+            data=base64.b64encode(p.screenshot(type='jpeg',quality=58)).decode()
+            for k in range(0,len(data),8000): print('VISUAL controls-search-page-'+str(w)+' '+str(k//8000)+' '+data[k:k+8000],flush=True)
+            p.goto(url+'kirim-naskah.html')
+            actions=p.locator('.submission-contact .editorial-button')
+            assert actions.count()>=1
+            for action in actions.all():
+                assert action.evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
+                assert action.bounding_box()['height']>=44
+            record(p,'kirim-naskah.html',w,h,'editorial-action')
+            ctx.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.
         ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
         p=ctx.new_page()

@@ -1,0 +1,111 @@
+/* Nalar Hakim / editorial controls.
+   A command is an editorial annotation, not a colored product card.
+   Scope only public publication documents; preserve native semantics. */
+@media screen {
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle),
+ html[data-surface] #preview-search .search-submit{
+  display:inline-flex;align-items:center;justify-content:flex-start;
+  min-height:44px;min-width:44px;max-width:100%;width:auto;
+  padding:8px 2px;border:0;border-radius:0;box-shadow:none;
+  background:transparent;color:var(--accent);
+  font:500 14px/1.5 var(--ui-font);letter-spacing:0;text-transform:none;
+  text-align:left;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:.28em;white-space:normal;overflow-wrap:anywhere;
+  cursor:pointer;filter:none;transform:none;transition:none;
+ }
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle):hover,
+ html[data-surface] #preview-search .search-submit:hover{
+  background:transparent;color:var(--text);border:0;box-shadow:none;filter:none;
+ }
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.search-submit,.nh-wave-toggle)[hidden]{
+  display:none!important;
+ }
+ html[data-surface] body :is(.copy-button,.search-submit,.editorial-button,.nh-wave-toggle):disabled{
+  opacity:.55;cursor:default;
+ }
+ html[data-surface] body .editorial-button.secondary{
+  color:var(--muted);font-weight:400;
+ }
+ html[data-surface] body .editorial-button.secondary:hover{color:var(--text)}
+ html[data-surface] body .share-row{
+  gap:4px clamp(15px,2.5vw,30px);
+ }
+ html[data-surface] body .site-footer .copy-button{justify-self:start}
+ html[data-surface] body .nh-wave-toggle{font-size:12px;color:var(--muted);font-weight:400}
+ /* One unobtrusive native search disclosure; the opened surface is opaque
+    for legibility over the publication, with no boxed or floating-card look. */
+ html[data-surface] .header-actions > details > summary{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;padding:5px 7px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:var(--text);font:500 14px/1.4 var(--ui-font);letter-spacing:0;
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:.3em;cursor:pointer;
+ }
+ html[data-surface] .header-actions > details[open] > summary,
+ html[data-surface] .header-actions > details > summary:hover{
+  color:var(--accent);background:transparent;border:0;
+ }
+ html[data-surface] .header-actions .search-form{
+  box-sizing:border-box;max-width:calc(100vw - 32px);
+  width:min(430px,calc(100vw - 32px));padding:14px 16px 18px;
+  gap:14px;align-items:center;isolation:isolate;
+  border:0;border-bottom:1px solid var(--control-line);border-radius:0;
+  background:var(--bg);box-shadow:none;color:var(--text);
+ }
+ html[data-surface] .header-actions details:not([open]) .search-form{display:none}
+ html[data-surface] .header-actions details[open] .search-form{display:flex}
+ html[data-surface] #preview-search{
+  box-sizing:border-box;display:flex;align-items:center;gap:clamp(12px,3vw,30px);
+  width:100%;max-width:800px;margin:clamp(22px,4vw,40px) 0 0;
+  padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+ }
+ html[data-surface] .search-form label{
+  display:block;flex:1 1 0;min-width:0;max-width:100%;
+ }
+ html[data-surface] .search-form input[type="search"],
+ html[data-surface] #preview-search input[type="search"]{
+  box-sizing:border-box;display:block;min-width:0;width:100%;max-width:100%;
+  min-height:48px;margin:0;padding:8px 2px;
+  border:0;border-bottom:1px solid var(--control-line);border-radius:0;
+  box-shadow:none;background:transparent;color:var(--text);
+  font:400 16px/1.45 var(--ui-font);letter-spacing:0;
+ }
+ html[data-surface] #preview-search input[type="search"]{
+  min-height:56px;font:400 clamp(18px,2.2vw,26px)/1.4 var(--reading-font);
+ }
+ html[data-surface] .search-form input[type="search"]::placeholder{
+  color:var(--muted);opacity:1;
+ }
+ html[data-surface] .search-form input[type="search"]:focus{
+  border-bottom-color:var(--accent);
+ }
+ html[data-surface] .header-actions .search-form .search-submit,
+ html[data-surface] #preview-search .search-submit{
+  flex:0 0 auto;justify-content:center;min-width:44px;min-height:44px;
+  padding-inline:5px;max-width:42%;text-align:center;
+ }
+ html[data-surface] body :is(.editorial-button,.button,.copy-button,.share-row button,.share-row a,.search-submit,.nh-wave-toggle):focus-visible,
+ html[data-surface] .header-actions > details > summary:focus-visible,
+ html[data-surface] .search-form input[type="search"]:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+ }
+ /* Keep the approved landing hierarchy and simplify only its actions. */
+ html[data-surface="public"] .nh-landing .landing-header nav .landing-nav-enter{
+  min-height:44px;border:0;background:transparent;box-shadow:none;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+ }
+ html[data-surface="public"] .nh-landing .landing-donation .copy-button,
+ html[data-surface="public"] .nh-landing .landing-final-link,
+ html[data-surface="public"] .nh-landing .landing-primary{
+  transform:none;transition:none;
+ }
+ @media(max-width:640px){
+  html[data-surface] .header-actions .search-form{
+   left:0;right:0;max-width:none;width:100%;padding:12px 16px 16px;gap:12px;
+  }
+  html[data-surface] #preview-search{gap:10px}
+  html[data-surface] #preview-search input[type="search"]{font-size:18px;min-height:52px}
+  html[data-surface] body .share-row{gap:4px 16px}
+ }
+}

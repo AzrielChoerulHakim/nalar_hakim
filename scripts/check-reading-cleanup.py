@@ -17,6 +17,7 @@ for p in pages:
     assert 'data-theme="dark"' in html,p
     assert 'data-theme-toggle' not in html,p
     assert 'preview/reconstruction.css' in html,p
+    assert html.count('preview/editorial-controls.css')==1,p
     assert ('preview/butterfly.js' in html) == journal,p
     assert ('preview/journal-wave.js' in html) == journal,p
     if p == ROOT/'index.html':
