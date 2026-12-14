@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 HERO_PERCH = "<span class=\"nh-hero-perch\" data-butterfly-perch aria-hidden=\"true\"></span>"
-OPENING_ART = "<figure class=\"nh-opening-art\" aria-hidden=\"true\"><img class=\"nh-opening-image\" src=\"preview/covers/harta-bersama-bukan-seluruhnya-warisan.webp?v=3d4717e5\" alt=\"\" width=\"1200\" height=\"900\" fetchpriority=\"high\" decoding=\"async\"></figure>"
+OPENING_ART = "<figure class=\"nh-opening-art\" aria-hidden=\"true\"><img class=\"nh-opening-image\" src=\"preview/covers/harta-bersama-bukan-seluruhnya-warisan.webp?v=06bdc0ee19\" alt=\"\" width=\"1200\" height=\"900\" fetchpriority=\"high\" decoding=\"async\"></figure>"
 VERSION = '20261214-coral1'
 
 
