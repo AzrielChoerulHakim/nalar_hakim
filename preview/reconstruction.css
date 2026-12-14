@@ -109,34 +109,52 @@ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:h
  .nh-manuscript-scene{width:min(77%,290px);aspect-ratio:1.25}
 }
 
-/* Right-hand dotted relief: a fixed, static background, never a foreground
-   overlay. Conservative gutter bounds preserve the existing reading column. */
+/* Ambient wave, inset into the right half. A dim mask protects prose
+   even where the field sits behind the reading column. No layout changes. */
 @media screen{
  html[data-surface="journal"] body{
   isolation:isolate;
-  --journal-wave-width:clamp(14px,calc((100vw - 760px) / 2),340px);
+  --journal-wave-width:clamp(210px,40vw,520px);
+  --journal-wave-inset:clamp(12px,3.5vw,54px);
+  --journal-wave-opacity:.48;
+ }
+ html[data-surface="journal"] body::before,
+ html[data-surface="journal"] .nh-journal-wave{
+  position:fixed;inset:0 var(--journal-wave-inset) 0 auto;
+  width:var(--journal-wave-width);height:100%;
+  z-index:-1;pointer-events:none;opacity:var(--journal-wave-opacity);
+  mask-image:linear-gradient(to right,transparent 0%,#000 31%,#000 72%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 31%,#000 72%,transparent 100%);
  }
  html[data-surface="journal"] body::before{
-  content:"";position:fixed;inset:0 0 0 auto;width:var(--journal-wave-width);
-  z-index:-1;pointer-events:none;
-  background:url("journal-wave.svg") no-repeat right center;
-  background-size:340px max(100vh,560px);
-  mask-image:linear-gradient(to right,transparent,#000 30%);
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 30%);
+  content:"";background:url("journal-wave.svg") no-repeat center;
+  background-size:100% 100%;
  }
- @media(min-width:1024px){
+ html[data-surface="journal"] body[data-wave-ready]::before{visibility:hidden}
+ html[data-surface="journal"] .nh-journal-wave{display:block}
+ html[data-surface="journal"] .nh-wave-toggle{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 3px;
+  font:400 12px/1.5 var(--ui-font);color:var(--muted);
+  background:none;border:0;box-shadow:none;text-decoration:underline;
+  text-underline-offset:.2em;cursor:pointer;
+ }
+ html[data-surface="journal"] .nh-wave-toggle[hidden]{display:none!important}
+ @media(max-width:767px){
   html[data-surface="journal"] body{
-   --journal-wave-width:clamp(14px,calc(100vw - max(24px,(100vw - 1240px)/2) - 210px - clamp(28px,4vw,65px) - 760px),340px);
+   --journal-wave-width:44vw;
+   --journal-wave-inset:3vw;
+   --journal-wave-opacity:.28;
   }
  }
- @media(max-width:767px){
-  html[data-surface="journal"] body{--journal-wave-width:14px}
-  html[data-surface="journal"] body::before{background-size:185px max(100vh,500px);opacity:.7}
+ @media(prefers-reduced-motion:reduce){
+  html[data-surface="journal"] body[data-wave-ready]::before{visibility:visible}
+  html[data-surface="journal"] .nh-journal-wave{display:none}
+  html[data-surface="journal"] .nh-wave-toggle{display:none}
  }
 }
 @media print{
  html[data-surface="journal"]{
   color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-raised:#FFFFFF;--text:#111111;--muted:#444444;--line:#CCCCCC;--control-line:#777777;--accent:#222222;--mint:#222222;--sky:#FFFFFF;
  }
- html[data-surface="journal"] body::before{display:none!important}
+ html[data-surface="journal"] body::before,html[data-surface="journal"] .nh-journal-wave,html[data-surface="journal"] .nh-wave-toggle{display:none!important}
 }

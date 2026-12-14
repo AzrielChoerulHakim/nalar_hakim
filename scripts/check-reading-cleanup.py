@@ -18,6 +18,7 @@ for p in pages:
     assert 'data-theme-toggle' not in html,p
     assert 'preview/reconstruction.css' in html,p
     assert ('preview/butterfly.js' in html) == journal,p
+    assert ('preview/journal-wave.js' in html) == journal,p
     if p == ROOT/'index.html':
         assert 'nature-pause' not in html, p
         assert 'data-butterfly-perch' in html and 'scale-scene' not in html,p
