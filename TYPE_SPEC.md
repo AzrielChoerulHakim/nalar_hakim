@@ -11,3 +11,7 @@ Prior 390px rendered evidence: repeated header name and two-line masthead consum
 
 ## Diptych revision
 Keep the Source Serif 4 family. Selected staggered voice-led masthead with italic legal thesis, modest serif supporting copy, and real catalogue titles. Mobile stack uses natural word wrapping and art within viewport; desktop type never overprints the sculpture. The existing licensed font and fallback unchanged. Browser fallback-serif, 200% text and text-spacing probes; actual new screenshot review and three rendered monochrome specimens remain pending.
+
+
+## Black Coral / White Journal
+Keep locally licensed Source Serif 4. Public opening thesis dominant, compact masthead; journal manuscript dominant, 19px desktop / 18px mobile at 1.8 leading, target 760px measure, heading responsive 28–45px, semantic source navigation. Preserve native reading order and real text. Three rendered same-copy specimens, font fallback, contrast, 200% stress and independent review remain required before release.
