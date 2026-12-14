@@ -1,0 +1,86 @@
+/* Nalar Hakim / The unfinished sentence. Only the entrance, never the journal.
+   The actual published work supplies imagery; the living butterfly supplies motion.
+   There is no standalone hero illustration, decorative panel or extra effect. */
+@media screen{
+html[data-surface="public"] .nh-landing .landing-shell{width:min(1480px,calc(100% - clamp(40px,10vw,152px)))}
+html[data-surface="public"] .nh-landing .landing-header{border-bottom:1px solid var(--line);padding-block:12px}
+html[data-surface="public"] .nh-landing .landing-header nav{gap:clamp(12px,3vw,42px)}
+html[data-surface="public"] .nh-landing .landing-header nav a{color:var(--text);font-weight:500}
+html[data-surface="public"] .nh-landing .landing-header nav .landing-nav-enter{color:var(--accent);border-color:var(--accent)}
+html[data-surface="public"] .nh-landing .landing-main{background:var(--bg)}
+html[data-surface="public"] .nh-landing .landing-hero{padding:0}
+html[data-surface="public"] .nh-landing .landing-hero-stage{position:relative;display:block;padding:clamp(36px,6vw,92px) 0 clamp(36px,6vw,80px)}
+html[data-surface="public"] .nh-landing .nature-hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:end}
+html[data-surface="public"] .nh-landing .landing-hero h1{grid-column:1/-1;grid-row:auto;font:600 clamp(19px,1.8vw,27px)/1.2 var(--ui-font);letter-spacing:.095em;gap:.35em;margin:0 0 clamp(24px,3.4vw,48px);padding:0}
+html[data-surface="public"] .nh-landing .landing-hero h1 .landing-title-stop{color:var(--accent)}
+html[data-surface="public"] .nh-landing .landing-hero-statement{grid-column:1/-1;grid-row:auto;display:block;max-width:none;margin:0;font:400 clamp(48px,10.3vw,158px)/.98 var(--reading-font);letter-spacing:-.065em;color:var(--text);text-wrap:initial;overflow-wrap:anywhere}
+html[data-surface="public"] .nh-landing .landing-hero-statement > span,html[data-surface="public"] .nh-landing .landing-hero-statement > em{display:block;max-width:100%;min-width:0}
+html[data-surface="public"] .nh-landing .landing-hero-statement > span:nth-child(2){margin-inline-start:12%}
+html[data-surface="public"] .nh-landing .landing-hero-statement > em{text-align:right;color:var(--accent);font-weight:400;font-style:italic;letter-spacing:-.075em}
+html[data-surface="public"] .nh-landing .landing-hero-caption{grid-column:1;grid-row:auto;margin:clamp(28px,4vw,58px) 0 0;font:400 clamp(17px,1.6vw,23px)/1.5 var(--reading-font);max-width:38ch;color:var(--muted)}
+html[data-surface="public"] .nh-landing .landing-hero-actions{grid-column:2;grid-row:auto;justify-self:end;margin:clamp(28px,4vw,58px) 0 0;min-width:0}
+html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary{display:inline-flex;max-width:100%;width:auto;min-height:48px;padding:8px 0;background:transparent;color:var(--accent);border:0;border-bottom:1px solid var(--accent);border-radius:0;box-shadow:none;white-space:normal;overflow-wrap:anywhere;text-align:left;font:500 clamp(16px,1.4vw,20px)/1.35 var(--ui-font)}
+html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:hover{color:var(--text);border-color:var(--text)}
+.nh-hero-perch{display:block;position:absolute;right:3%;top:clamp(44px,5vw,72px);width:8px;height:8px;pointer-events:none}
+/* The following spread starts on the same axis as the opening line. Art is not boxed. */
+html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art){display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:clamp(28px,5vw,84px);padding-block:clamp(48px,8vw,120px);border-top:1px solid var(--accent);border-bottom:0;align-items:center}
+html[data-surface="public"] .nh-landing .quote-portal .nh-quote-art{grid-column:1;grid-row:1;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+html[data-surface="public"] .nh-landing .quote-portal .nh-quote-art img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent}
+html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy{grid-column:2;grid-row:1;max-width:none;min-width:0}
+html[data-surface="public"] .nh-landing .quote-portal-copy .quote-portal-source{color:var(--accent);margin:0 0 18px}
+html[data-surface="public"] .nh-landing .quote-portal-copy .nh-feature-title{font:600 clamp(30px,4vw,60px)/1.12 var(--reading-font);letter-spacing:-.04em;margin:0 0 24px;text-wrap:pretty}
+html[data-surface="public"] .nh-landing .quote-portal .quote-portal-copy blockquote{padding:0;margin:0;border:0;background:transparent}
+html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy blockquote p{font:400 clamp(18px,1.5vw,23px)/1.6 var(--reading-font);color:var(--muted);letter-spacing:0}
+html[data-surface="public"] .nh-landing .landing-channels{background:var(--bg);padding:0 0 clamp(48px,7vw,100px)}
+html[data-surface="public"] .nh-landing .landing-channel-heading{border-top:1px solid var(--accent);padding:22px 0 clamp(28px,4vw,50px)}
+html[data-surface="public"] .nh-landing .landing-channel-heading h2{font:400 clamp(34px,5.2vw,76px)/1.05 var(--reading-font);letter-spacing:-.045em;color:var(--text)}
+html[data-surface="public"] .nh-landing .nh-catalog{border-bottom:0}
+html[data-surface="public"] .nh-landing .nh-catalog-group{padding-block:clamp(24px,3.4vw,48px);border-top:1px solid var(--line)}
+html[data-surface="public"] .nh-landing .nh-catalog-group h3{font:400 clamp(29px,3.8vw,54px)/1.07 var(--reading-font);letter-spacing:-.04em}
+html[data-surface="public"] .nh-landing .nh-catalog-group h3 a{text-decoration:none}
+html[data-surface="public"] .nh-landing .nh-catalog-group h3 a:hover{text-decoration:underline}
+html[data-surface="public"] .nh-landing .nh-catalog-title{font-weight:400;text-decoration-color:transparent}
+html[data-surface="public"] .nh-landing .nh-catalog-title:hover,html[data-surface="public"] .nh-landing .nh-catalog-title:focus-visible{text-decoration-color:currentColor}
+ /* One chromatic reversal marks the actual editorial position, not another dark card. */
+html[data-surface="public"] .nh-landing .landing-manifest{--text:#0B0B0B;--muted:#251715;--accent:#0B0B0B;--line:#A94438;--control-line:#6B322C;background:#EC796B;color:var(--text);padding:clamp(42px,8vw,116px) 0;border:0}
+html[data-surface="public"] .nh-landing .landing-manifest-grid{max-width:none;width:100%;margin:0}
+html[data-surface="public"] .nh-landing .landing-manifest-copy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,5vw,72px);align-items:start}
+html[data-surface="public"] .nh-landing .landing-manifest h2{grid-column:1;grid-row:1/span 2;max-width:13ch;margin:0;font:400 clamp(40px,6.8vw,100px)/1.03 var(--reading-font);letter-spacing:-.055em;color:var(--text)}
+html[data-surface="public"] .nh-landing .landing-manifest-lead{grid-column:2;grid-row:1;margin:0;color:var(--text);font:400 clamp(20px,2.2vw,32px)/1.35 var(--reading-font)}
+html[data-surface="public"] .nh-landing .landing-manifest-notes{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px;border-top:1px solid var(--control-line);margin:0}
+html[data-surface="public"] .nh-landing .landing-manifest-notes p{margin:0;color:var(--text);font:400 16px/1.55 var(--ui-font)}
+html[data-surface="public"] .nh-landing .landing-manifest-notes span{color:var(--text)}
+html[data-surface="public"] .nh-landing .landing-invitation{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4vw,56px);align-items:start;padding-block:clamp(44px,8vw,110px);border-top:0}
+html[data-surface="public"] .nh-landing .landing-invitation h2{margin:0;font:400 clamp(38px,5.5vw,80px)/1.05 var(--reading-font);letter-spacing:-.045em}
+html[data-surface="public"] .nh-landing .landing-invitation .nh-colophon{grid-column:2;display:block;margin:0}
+html[data-surface="public"] .nh-landing .landing-invitation .nh-colophon>p{margin:0 0 18px;font:400 clamp(18px,1.8vw,24px)/1.55 var(--reading-font)}
+html[data-surface="public"] .nh-landing .landing-final-link{grid-column:2;justify-self:start;margin:0;max-width:100%;width:auto;background:transparent;color:var(--accent);border:0;border-bottom:1px solid var(--accent);padding:10px 0;white-space:normal;overflow-wrap:anywhere}
+html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var(--accent);background:transparent}
+@media(max-width:899px){
+ html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(49px,10.9vw,96px)}
+ html[data-surface="public"] .nh-landing .landing-hero-statement>span:nth-child(2){margin-inline-start:6%}
+ html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art){grid-template-columns:minmax(0,1fr);gap:26px}
+ html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art) .quote-portal-copy{grid-column:1;grid-row:2}
+ html[data-surface="public"] .nh-landing .landing-manifest-copy,html[data-surface="public"] .nh-landing .landing-invitation{display:block}
+ html[data-surface="public"] .nh-landing .landing-manifest h2,html[data-surface="public"] .nh-landing .landing-invitation h2{max-width:none;margin:0 0 24px}
+ html[data-surface="public"] .nh-landing .landing-manifest-notes{margin-top:26px}
+ html[data-surface="public"] .nh-landing .landing-final-link{margin-top:12px}
+}
+@media(max-width:599px){
+ html[data-surface="public"] .nh-landing .landing-shell{width:calc(100% - 36px)}
+ html[data-surface="public"] .nh-landing .landing-header nav{justify-content:space-between;gap:4px 8px}
+ html[data-surface="public"] .nh-landing .landing-header nav a{font-size:13px}
+ html[data-surface="public"] .nh-landing .landing-hero-stage{padding:38px 0 36px}
+ html[data-surface="public"] .nh-landing .nature-hero-copy{display:block}
+ html[data-surface="public"] .nh-landing .landing-hero h1{font-size:18px;margin:0 0 36px;letter-spacing:.06em}
+ html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(38px,12vw,68px);line-height:1.04;letter-spacing:-.06em}
+ html[data-surface="public"] .nh-landing .landing-hero-statement>span:nth-child(2){margin-inline-start:0}
+ html[data-surface="public"] .nh-landing .landing-hero-statement>em{margin-top:5px}
+ html[data-surface="public"] .nh-landing .landing-hero-caption{margin:28px 0 0;font-size:17px;line-height:1.55}
+ html[data-surface="public"] .nh-landing .landing-hero-actions{margin:16px 0 0}
+ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary{font-size:16px}
+ .nh-hero-perch{right:5%;top:54px}
+ html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art){padding-block:30px 44px}
+ html[data-surface="public"] .nh-landing .landing-manifest h2{font-size:clamp(39px,10.6vw,58px)}
+}
+}

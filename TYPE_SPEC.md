@@ -15,3 +15,7 @@ Keep the Source Serif 4 family. Selected staggered voice-led masthead with itali
 
 ## Black Coral / White Journal
 Keep locally licensed Source Serif 4. Public opening thesis dominant, compact masthead; journal manuscript dominant, 19px desktop / 18px mobile at 1.8 leading, target 760px measure, heading responsive 28–45px, semantic source navigation. Preserve native reading order and real text. Three rendered same-copy specimens, font fallback, contrast, 200% stress and independent review remain required before release.
+
+
+## Landing-only — unfinished sentence
+Keep existing licensed Source Serif 4 and existing UI sans. Three explicit semantic fragments of the original sentence, desktop type 48–158px with 0.98 leading, mobile 38–68px with 1.04 leading, natural wrapping for text resize. Use italic coral only for the concluding word. Compare previous side-by-side image/statement against the new thesis-dominant cover; this is a scoped revision, not a new direction or font pairing. Journal typography is unchanged. Verify 320px, 390px, desktop, spacing, font fallback, and 200% text stress in CI.

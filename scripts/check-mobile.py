@@ -176,7 +176,10 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.nh-feature-title a').count()==1
                     assert p.locator('#bentuk').bounding_box()['y'] < p.locator('#sikap').bounding_box()['y']
                     assert p.locator('[data-butterfly-perch]').count()==1
-                    assert p.locator('.scale-scene').count()==0
+                    assert p.locator('.scale-scene,.nh-manuscript-scene').count()==0
+                    assert p.locator('.landing-hero-statement > span').count()==2
+                    assert p.locator('.landing-hero-statement > em').inner_text()=='selesai.'
+                    assert p.locator('.landing-hero-stage[data-nature-scene]').count()==1
                     assert p.locator('[data-theme-toggle]').count()==0
                     assert p.locator('.landing-primary').evaluate("e=>e.getAttribute('href')")=='beranda.html'
                     if w==390 and h==844:

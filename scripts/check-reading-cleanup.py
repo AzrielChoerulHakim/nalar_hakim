@@ -21,6 +21,10 @@ for p in pages:
     if p == ROOT/'index.html':
         assert 'nature-pause' not in html, p
         assert 'data-butterfly-perch' in html and 'scale-scene' not in html,p
+        assert 'class="nh-manuscript-scene"' not in html,p
+        assert 'class="landing-hero-stage" data-nature-scene' in html,p
+        assert '<span>Hukum selalu</span> <span>tidak pernah</span> <em>selesai.</em>' in html,p
+        assert 'preview/landing-revision.css' in html,p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p
     assert ('preview/editorial-gallery.css' in html) == (p in (ROOT/'index.html', ROOT/'beranda.html')), p
     if p == ROOT/'index.html':

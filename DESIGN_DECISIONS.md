@@ -37,3 +37,7 @@ Baseline 109c7af685812e01c36da5b745683de07722e41b, confirmed previous Theme chec
 
 ## 2026-12-14 — Black Coral / White Journal reconstruction
 Owner approved fixed route-specific surfaces, original butterfly geometry and motion, coral recoloring, and a white journal reading interface. Selected MØDE editorial grammar; no new scroll system. Public #0B0B0B / #EC796B, journal #FFFFFF / #222222 / #A94438. Rejected previous green and magenta: approved coral is the new brand anchor. Folded manuscript is an abstract opening silhouette with a butterfly perch; old scale assets retained for compatibility. No manufactured article metadata. Existing public links, aliases, JSON and references untouched. Rendered QA pending; not release-ready.
+
+
+## 2026-12-14 — landing-only editorial revision
+Owner rejected the reconstructed landing as visually insufficient. Keep approved Black Coral/MØDE and the existing article journal. Replace standalone folded manuscript with the real opening sentence as monumental typographic composition; existing butterfly has a measured, unobtrusive masthead perch, original engine/geometry untouched. Real published cover takes the first editorial spread; one full-width coral reversal marks the actual anonymity policy. Preserve all routes and copy. No additional scroll system, art asset or library. Narrow viewports use natural text flow and an open catalogue. Formal anti-generic audit remains pending rendered review.
