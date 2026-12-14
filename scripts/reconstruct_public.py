@@ -43,5 +43,5 @@ def reconstruct_public(html, path):
         html = html.replace('</head>',f'<script src="{prefix}preview/journal-wave.js?v=20261214-dotwave2" defer></script></head>',1)
     if path == 'index.html':
         html = re.sub(r'(<a class="nh-catalog-title" href="artikel/([a-z0-9-]+)/">)', index_cover, html)
-        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/landing-revision.css?v=20261214-editorialfinish2"></head>',1)
+        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/landing-revision.css?v=20261214-donation1"></head>',1)
     return html

@@ -20,6 +20,12 @@ for p in pages:
     assert ('preview/butterfly.js' in html) == journal,p
     assert ('preview/journal-wave.js' in html) == journal,p
     if p == ROOT/'index.html':
+        assert html.count('id="donasi"')==1,p
+        assert '<a href="#donasi">Donasi</a>' in html,p
+        assert html.index('<section id="kirim"') < html.index('<section id="donasi"') < html.index('<footer class="landing-footer'),p
+        expected = re.findall(r'data-copy-address="([^"]+)" data-copy-type="([^"]+)" data-copy-network="([^"]+)"', (ROOT/'beranda.html').read_text())
+        actual = re.findall(r'data-copy-address="([^"]+)" data-copy-type="([^"]+)" data-copy-network="([^"]+)"', html)
+        assert len(expected)==3 and actual==expected,p
         assert 'nature-pause' not in html, p
         assert 'data-butterfly-perch' in html and 'scale-scene' not in html,p
         assert 'class="nh-manuscript-scene"' not in html,p

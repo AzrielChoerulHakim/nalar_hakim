@@ -357,7 +357,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     label='manuscript-'+str(w)+'-'+theme
                     for i in range(0,len(data),8000): print('VISUAL '+label+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
             if w in (320,390,1440):
-                for section_name,selector in [('feature','.quote-portal'),('catalog','#bentuk'),('stance','#sikap'),('colophon','#kirim'),('closing','.landing-footer')]:
+                for section_name,selector in [('feature','.quote-portal'),('catalog','#bentuk'),('stance','#sikap'),('colophon','#kirim'),('donation','#donasi'),('closing','.landing-footer')]:
                     p.locator(selector).evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
                     p.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
                     p.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
@@ -397,6 +397,34 @@ with tempfile.TemporaryDirectory() as tmp:
             assert not wave.is_visible()
             assert p.locator('body').get_attribute('data-wave-ready') is None
             ctx.close()
+        # Landing donations: existing exact addresses, visible without a disclosure, working clipboard.
+        for w,h in [(320,800),(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce',permissions=['clipboard-read','clipboard-write'])
+            p=ctx.new_page()
+            p.goto(url+'beranda.html')
+            existing=p.locator('[data-copy-address]').evaluate_all("xs=>xs.map(e=>[e.dataset.copyAddress,e.dataset.copyType,e.dataset.copyNetwork])")
+            p.goto(url+'index.html')
+            p.locator('.landing-footer a[href="#donasi"]').click()
+            assert p.evaluate('location.hash')=='#donasi'
+            section=p.locator('#donasi')
+            assert section.is_visible()
+            assert section.locator('[data-copy-address]').count()==3
+            assert section.locator('[data-copy-address]').evaluate_all("xs=>xs.map(e=>[e.dataset.copyAddress,e.dataset.copyType,e.dataset.copyNetwork])")==existing
+            for row in section.locator('.donation-network').all():
+                button=row.locator('button')
+                assert row.locator('.wallet-address').inner_text()==button.get_attribute('data-copy-address')
+                assert button.bounding_box()['height']>=44
+                button.click()
+                assert p.evaluate('navigator.clipboard.readText()')==button.get_attribute('data-copy-address')
+                assert 'disalin' in row.locator('[data-copy-status]').inner_text()
+            record(p,'index.html',w,h,'donation-copy')
+            ctx.close()
+        ctx=browser.new_context(viewport={'width':390,'height':844},java_script_enabled=False)
+        p=ctx.new_page()
+        p.goto(url+'index.html')
+        assert p.locator('#donasi .wallet-address').count()==3
+        assert all(x.is_visible() for x in p.locator('#donasi .wallet-address').all())
+        ctx.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.
         ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
         p=ctx.new_page()

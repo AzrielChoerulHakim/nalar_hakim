@@ -51,8 +51,10 @@ def header(prefix, selected=''):
  return f'''<a class="skip-link" href="#main-content">Langsung ke konten</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" data-brand-reveal href="{prefix}index.html" aria-label="Nalar Hakim — halaman awal"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-name">NALAR HAKIM<span class="brand-dot">.</span></span><span class="brand-caption">RUANG BACA SEMUA</span></span></a><div class="header-actions"><a class="header-note" href="{prefix}tentang.html">ARAH REDAKSI ↗</a><button class="theme-toggle" data-theme-toggle type="button" hidden>Terang</button><details><summary>Cari ↗</summary>{search_form(prefix)}</details></div></div><nav class="publication-nav" aria-label="Navigasi redaksi"><div class="container">{nav}</div></nav></header>'''
 
-def donation(prefix):
+def donation(prefix, landing=False):
  rows = ''.join(f'<section class="donation-network" aria-label="Donasi melalui {e(network)}"><h3 class="network-label">{e(label)}</h3><code class="wallet-address">{e(address)}</code><button class="copy-button" type="button" data-copy-address="{e(address)}" data-copy-type="{kind}" data-copy-network="{e(network)}" aria-label="Salin alamat {e(network)}" hidden>Salin alamat</button><span data-copy-status role="status" aria-live="polite"></span></section>' for kind,network,label,address in DONATION_WALLETS)
+ if landing:
+  return f'''<section id="donasi" class="landing-donation landing-shell" aria-labelledby="landing-donation-title"><div class="landing-donation-intro"><h2 id="landing-donation-title">Dukung Nalar Hakim</h2><p>Kalau ingin membantu biaya situs ini, kamu bisa berdonasi lewat alamat berikut.</p><p class="donation-note">Donasi tidak wajib. Semua tulisan tetap gratis dibaca.</p></div><div class="landing-donation-methods"><div class="donation-networks">{rows}</div><p class="landing-donation-caution">Pastikan jaringan pengiriman sesuai dengan alamat yang dipilih.</p></div></section>'''
  return f'''<details class="donation"><summary><span><span class="eyebrow">TETAP TERBUKA UNTUK SEMUA</span><span class="donation-title">Dukung Nalar Hakim</span></span></summary><div class="donation-content donation-addresses"><p>Jika ingin membantu biaya pengelolaan Nalar Hakim, Anda dapat memberi dukungan sukarela melalui alamat berikut.</p><div class="donation-networks">{rows}</div><p class="donation-note">Donasi sukarela. Semua tulisan tetap bebas dibaca.</p></div></details>'''
 
 def footer(prefix):
@@ -218,7 +220,7 @@ for old_slug,target_slug in legacy.items():
 urls=[SITE,SITE+'beranda.html',SITE+'tentang.html',SITE+'kirim-naskah.html',SITE+'kebijakan-redaksi.html']+[SITE+'bentuk/'+slug+'/' for slug in FORMATS]+[SITE+article_url(post) for post in POSTS]
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{e(url)}</loc></url>' for url in urls)+'</urlset>\n',encoding='utf-8')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
-(ROOT/'index.html').write_text(render_landing(SITE, by_slug['hukum-yang-sah-belum-tentu-adil']), encoding='utf-8')
+(ROOT/'index.html').write_text(render_landing(SITE, by_slug['hukum-yang-sah-belum-tentu-adil']).replace('</main>', donation('', landing=True)+'\n</main>', 1), encoding='utf-8')
 WRITTEN.append('index.html')
 # Fingerprint local assets only after the search index and all pages are final.
 # Existing readers receive the new palette and type styles on the next visit.
