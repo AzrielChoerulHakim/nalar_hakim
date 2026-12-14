@@ -253,3 +253,13 @@ html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var
   }
  }
 }
+
+/* Repair the previously observed CTA alignment regression without changing the composition. */
+@media screen{
+ html[data-surface="public"] .nh-landing .nature-hero-copy .landing-hero-actions{
+  display:block;width:100%;max-width:100%;margin:18px 0 0;text-align:left;position:static;float:none;
+ }
+ html[data-surface="public"] .nh-landing .nature-hero-copy .landing-hero-actions .landing-primary{
+  position:static;float:none;margin:0;inset:auto;display:inline-flex;
+ }
+}

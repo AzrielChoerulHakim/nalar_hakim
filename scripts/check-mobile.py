@@ -227,6 +227,28 @@ with tempfile.TemporaryDirectory() as tmp:
                     if w<768:
                         assert 'Source Serif 4' in p.locator('.article-header h1').evaluate("e=>getComputedStyle(e).fontFamily")
                     assert p.locator('.article-header').evaluate("e=>getComputedStyle(e,'::before').content") in ('none','normal')
+                    content=p.locator('.article-content')
+                    assert content.bounding_box()['width']<=692
+                    assert content.evaluate("e=>parseFloat(getComputedStyle(e).lineHeight)/parseFloat(getComputedStyle(e).fontSize)")>=1.7
+                    assert content.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>=18
+                    assert p.locator('.article-cover img').evaluate("e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().height>40")
+                    assert p.locator('.argument-frame').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
+                    toc=p.locator('.article-toc')
+                    if toc.get_attribute('open') is None:
+                        toc.locator('summary').click()
+                    jump=toc.locator('a').first
+                    destination=jump.get_attribute('href')
+                    jump.click()
+                    assert p.locator(destination).count()==1
+                    marker=p.locator('.reference-marker a').first
+                    ref=marker.get_attribute('href')
+                    marker.click()
+                    assert p.locator(ref).count()==1
+                    back=p.locator(ref+' .reference-return').first
+                    if back.count():
+                        back.click()
+                    p.evaluate('window.scrollTo(0,0)')
+
                 if w<768:
                     for link in p.locator('.publication-nav a').all():
                         link.focus()
@@ -360,6 +382,19 @@ with tempfile.TemporaryDirectory() as tmp:
             style=p.add_style_tag(content=".nh-landing{--reading-font:Georgia,serif!important}")
             record(p,'index.html',w,h,'manuscript-fallback')
             style.evaluate("e=>e.remove()")
+            ctx.close()
+        # Reading-only evidence at the exact revision, including the lower manuscript.
+        for w,h in [(320,800),(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='reduce')
+            p=ctx.new_page()
+            p.goto(url+route)
+            p.evaluate('document.fonts.ready')
+            p.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
+            p.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
+            for label,selector in [('opening','.article-header'),('thesis','.argument-frame'),('prose','.article-content > p'),('references','.article-references')]:
+                p.locator(selector).first.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                data=base64.b64encode(p.screenshot(type='jpeg',quality=54,animations='disabled')).decode()
+                for i in range(0,len(data),8000): print('VISUAL journal-'+label+'-'+str(w)+' '+str(i//8000)+' '+data[i:i+8000],flush=True)
             ctx.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.
         ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')

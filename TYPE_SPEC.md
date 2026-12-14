@@ -23,3 +23,7 @@ Keep existing licensed Source Serif 4 and existing UI sans. Three explicit seman
 
 ## Cinematic opening — scoped typography
 Same licensed Source Serif 4 and UI sans. Rejected all-type layout after rendered comparison; live text over a bounded dark pigment field. Desktop 64–126px headline, mobile 36–91px with original sentence fragments and coral final word; fallback uses existing Georgia stack. Art is separate and decorative, not text rasterization. Native wrap, visible action, 200% and text-spacing regressions required. Journal unchanged.
+
+
+## White Journal comfort revision
+Retain Source Serif 4 local OFL and Georgia fallback, existing UI sans. 20px/1.78 on desktop, 18px/1.75 on mobile, <=690px prose measure, left alignment, no justification. Title 27–44px depending viewport; compact byline 14px and dates 13px. True section headings 24–30px, notes/source prose 17px, source titles 17px. Keep marker inline without changing text or anchor. Three historical hierarchy options are not new rendered specimens; current task is scoped reading comfort. Current commit requires browser QA, text spacing/200% reflow, contrast, native TOC and citation navigation and independent review.
