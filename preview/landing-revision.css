@@ -95,7 +95,7 @@ html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var
  html[data-surface="public"] .nh-landing .nature-hero-copy{position:relative;z-index:1;display:block;width:min(100%,880px);min-width:0}
  .nh-opening-art{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;margin:0;background:#0B0B0B}
  .nh-opening-art::before{content:"";position:absolute;inset:0 0 0 32%;background:#EC796B}
- .nh-opening-image{position:absolute;right:0;top:0;width:72%;height:100%;max-width:none;display:block;object-fit:cover;object-position:57% 50%;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;transform-origin:60% 48%;transform:scale(1.025)}
+ .nh-opening-image{position:absolute;right:0;top:0;width:72%;height:100%;max-width:none;display:block;object-fit:cover;object-position:57% 50%;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;transform-origin:60% 48%;transform:scale(1.02)}
  .nh-opening-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B0B0B 0%,#0B0B0B 21%,rgba(11,11,11,.98) 29%,rgba(11,11,11,.87) 45%,rgba(11,11,11,.58) 58%,rgba(11,11,11,.16) 80%,rgba(11,11,11,.03) 100%),linear-gradient(0deg,#0B0B0B 0%,rgba(11,11,11,.84) 7%,transparent 36%,transparent 80%,rgba(11,11,11,.26) 100%)}
  html[data-surface="public"] .nh-landing .landing-hero h1{margin:0 0 clamp(32px,4.6vw,68px);font-size:clamp(18px,1.65vw,25px);color:#F3EEE9}
  html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(64px,8.5vw,126px);line-height:.99;letter-spacing:-.06em;color:#F3EEE9;max-width:100%;text-shadow:0 2px 28px rgba(11,11,11,.28)}
@@ -120,7 +120,7 @@ html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var
  @supports (animation-timeline: view()) {
   @media (min-width:900px) and (prefers-reduced-motion:no-preference) {
    .nh-opening-image{animation:nh-opening-depth 1s linear both;animation-timeline:--nh-opening;animation-range:exit 0% exit 100%}
-   @keyframes nh-opening-depth{from{transform:translate3d(0,0,0) scale(1.025)}to{transform:translate3d(0,9%,0) scale(1.14)}}
+   @keyframes nh-opening-depth{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(0,5%,0) scale(1.08)}}
   }
  }
  @media(max-width:899px){
@@ -147,3 +147,72 @@ html[data-surface="public"] .nh-landing .landing-footer{border-top:1px solid var
  @media(prefers-reduced-motion:reduce){.nh-opening-image{animation:none!important;transform:none!important}}
 }
 @media print{.nh-opening-art,.nh-index-cover{display:none!important}}
+
+/* Atmospheric finishing — existing painting, not a new scene or animation system.
+   A stationary pigment field, tactile grain and contact shadows keep the
+   opening artwork continuous with the matte-black editorial spread. */
+@media screen {
+ html[data-surface="public"] .nh-landing .nh-opening-art::before{
+  background:radial-gradient(ellipse at 76% 34%,#F4A091 0%,#EC796B 37%,#BA5146 76%,#492723 100%);
+ }
+ html[data-surface="public"] .nh-landing .landing-hero-stage::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23808080' filter='url(%23g)' d='M0 0H144V144H0Z'/%3E%3C/svg%3E");
+  background-size:144px 144px;opacity:.095;mix-blend-mode:soft-light;
+ }
+ html[data-surface="public"] .nh-landing .landing-hero-stage::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 65% 42%,transparent 36%,rgba(11,11,11,.10) 69%,rgba(11,11,11,.35) 100%);
+ }
+ html[data-surface="public"] .nh-landing .nature-hero-copy{z-index:2}
+ html[data-surface="public"] .nh-landing .landing-hero-statement{
+  text-shadow:0 2px 8px rgba(11,11,11,.30),0 12px 42px rgba(11,11,11,.25);
+ }
+ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary{
+  box-shadow:0 7px 24px rgba(11,11,11,.32),inset 0 1px 0 rgba(255,255,255,.11);
+ }
+ /* Actual insect, actual contact shadow: never a second glowing creature or
+    a light that remains after the butterfly leaves its perch. */
+ html[data-surface="public"] .nh-landing .nature-butterfly[data-flight="rest"] svg{
+  filter:drop-shadow(0 3px 2px rgba(11,11,11,.52)) drop-shadow(0 0 3px rgba(236,121,107,.13));
+ }
+ html[data-surface="public"] .nh-landing .quote-portal:has(.nh-quote-art)::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:clamp(32px,5vw,70px);
+  background:radial-gradient(ellipse at 75% 0%,rgba(236,121,107,.065),transparent 70%);pointer-events:none;
+ }
+ html[data-surface="public"] .nh-landing .quote-portal .nh-quote-art{
+  box-shadow:0 18px 55px -26px rgba(0,0,0,.65);
+ }
+ html[data-surface="public"] .nh-landing .nh-index-cover{
+  box-shadow:0 8px 18px -7px rgba(0,0,0,.55);
+ }
+ html[data-surface="public"] .nh-landing .landing-footer{
+  background:linear-gradient(180deg,rgba(236,121,107,.035),transparent 70%);
+ }
+ @media (prefers-reduced-motion:no-preference){
+  html[data-surface="public"] .nh-landing .landing-primary,
+  html[data-surface="public"] .nh-landing .nh-catalog-title{
+   transition:color .22s ease,background-color .22s ease,border-color .22s ease;
+  }
+ }
+ @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-surface="public"] .nh-landing .nh-index-cover{
+   transition:transform .36s cubic-bezier(.2,.65,.3,1),filter .36s ease,box-shadow .36s ease;
+  }
+  html[data-surface="public"] .nh-landing .nh-catalog-group li:is(:hover,:focus-within) .nh-index-cover{
+   transform:translateY(-2px);filter:saturate(1.05) contrast(1.025);
+   box-shadow:0 12px 24px -8px rgba(0,0,0,.65);
+  }
+ }
+ @media(max-width:899px){
+  html[data-surface="public"] .nh-landing .landing-hero-stage::before{opacity:.055}
+  html[data-surface="public"] .nh-landing .landing-hero-stage::after{
+   background:radial-gradient(ellipse at 56% 24%,transparent 32%,rgba(11,11,11,.20) 100%);
+  }
+ }
+ @media(prefers-reduced-motion:reduce){
+  html[data-surface="public"] .nh-landing .nh-index-cover,
+  html[data-surface="public"] .nh-landing .nh-catalog-title,
+  html[data-surface="public"] .nh-landing .landing-primary{transition:none!important;transform:none!important}
+ }
+}

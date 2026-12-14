@@ -184,6 +184,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.nh-opening-image').evaluate('e=>e.complete&&e.naturalWidth>0')
                     assert p.locator('.nh-opening-art').evaluate('e=>getComputedStyle(e).pointerEvents')=='none'
                     assert p.locator('.nh-opening-image').evaluate('e=>getComputedStyle(e).animationName')=='none'
+                    # Finishing layers must not intercept links or introduce motion in reduced mode.
+                    assert p.locator('.landing-hero-stage').evaluate("e=>['::before','::after'].every(s=>getComputedStyle(e,s).pointerEvents==='none')")
+                    assert p.locator('.nh-index-cover').first.evaluate("e=>getComputedStyle(e).transitionDuration")=='0s'
+                    assert p.locator('.nh-index-cover').first.evaluate("e=>getComputedStyle(e).transform")=='none'
+
                     assert p.locator('.nh-index-cover').count()>=3
                     assert p.locator('.nh-index-cover').evaluate_all('xs=>xs.every(e=>e.complete&&e.naturalWidth>0)')
                     assert p.locator('[data-theme-toggle]').count()==0

@@ -64,7 +64,7 @@
       "systemId": "depth-parallax-theatre",
       "why": "The actual published painting is the foreground visual of an editorial gallery, and bounded relative depth separates it from the live headline during the transition to the publication spread.",
       "readerBenefit": "A continuous entrance to the published work without slowing or trapping scrolling.",
-      "implementation": "Native CSS view timeline on the opening section; transform-only image, 1.025 to 1.14 scale and 0 to 9% translation on desktop; no new JavaScript.",
+      "implementation": "Native CSS view timeline, existing opening image only: scale 1.02 to 1.08, translation 0 to 5% on desktop. Static grain and vignette; no new JS or scroll mechanism.",
       "stateSource": "Opening section viewport exit progress.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Lazarus Scroll Director S09 native view timeline recipe; no third-party code or media.",
@@ -90,8 +90,8 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "abe92e96d27b11a3facbf258f12a0262ca3cabcd",
-    "environment": "Prior CI Chromium baseline; fresh cinematic evidence pending.",
+    "reviewedCommit": "bb722fb4b8afb02f7d1b47d6358a9416decabf45",
+    "environment": "Previous cinematic CI: 269 states, zero geometry flags; finishing revision requires fresh CI and visual review.",
     "checks": []
   }
 }
