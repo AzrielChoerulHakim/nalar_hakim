@@ -16,6 +16,7 @@ def reconstruct_public(html, path):
     html = re.sub(r'<button\b[^>]*\bdata-theme-toggle\b[^>]*>[\s\S]*?</button>', '', html)
     html = re.sub(r'(<script src="[^"]*theme/nalar-hakim/assets/site\.js)(?:\?[^"]*)?(")', lambda m:m[1]+'?v='+VERSION+m[2],html)
     if path == 'index.html':
+        html = html.replace("<h2 class=\"landing-hero-statement\">Hukum selalu tidak pernah selesai.</h2>", "<h2 class=\"landing-hero-statement\">Hukum selalu tidak pernah <em>selesai.</em></h2>", 1)
         html = re.sub(r'<figure class="nature-scene scale-scene"[\s\S]*?</figure>', lambda _:ART, html, count=1)
         html = re.sub(r'<script>\s*/\* Mobile editorial motion:[\s\S]*?</script>', '', html, count=1)
         html = re.sub(r'(<script src="[^"]*preview/hero-companions\.js)(?:\?[^"]*)?(")', lambda m:m[1]+'?v='+VERSION+m[2],html)

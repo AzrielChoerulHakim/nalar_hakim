@@ -88,3 +88,23 @@ html[data-surface="journal"] .article-header h1{margin-top:54px}
 html[data-surface="journal"] .article-content .article-references h2{margin-top:52px}
 html[data-surface="journal"] .article-toc ol{padding-inline:20px 2px}
 @media(min-width:1024px){html[data-surface="journal"] .article-layout>.article-toc a{font-size:14px;min-height:36px;padding-block:7px}}
+
+/* Art-direction refinement after the first actual desktop/mobile render:
+   two open manuscript leaves, visible spine and restrained linework. */
+html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(41px,5.8vw,84px);max-width:16ch;line-height:1.02}
+html[data-surface="public"] .nh-landing .landing-hero-statement em{font-style:italic;color:var(--accent)}
+html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary{color:var(--accent);background:transparent;border:0;border-bottom:1px solid var(--accent);border-radius:0;box-shadow:none;padding-inline:0;min-height:44px;width:auto}
+html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:hover{color:var(--text);background:transparent}
+.nh-manuscript-scene{aspect-ratio:1.19;max-width:510px}
+.nh-fold-back{background:#412521;clip-path:polygon(4% 22%,42% 10%,51% 20%,93% 5%,98% 80%,58% 94%,49% 87%,9% 96%)}
+.nh-fold-left{background:#A94438;clip-path:polygon(4% 17%,43% 5%,51% 20%,49% 82%,8% 91%)}
+.nh-fold-right{background:#EC796B;clip-path:polygon(51% 20%,91% 1%,96% 75%,49% 82%)}
+.nh-fold-edge{background:#F2A99A;clip-path:polygon(43% 5%,51% 20%,49% 82%,39% 70%)}
+.nh-manuscript-scene::before,.nh-manuscript-scene::after{content:"";position:absolute;z-index:1;background:repeating-linear-gradient(0deg,transparent 0 12px,#0B0B0B70 12px 13px);pointer-events:none}
+.nh-manuscript-scene::before{inset:24% 57% 20% 14%;transform:skewY(-17deg);clip-path:polygon(0 0,100% 0,95% 92%,0 100%)}
+.nh-manuscript-scene::after{inset:26% 14% 23% 60%;transform:skewY(-18deg);clip-path:polygon(0 0,100% 0,100% 100%,0 90%)}
+.nh-manuscript-perch{left:51%;top:20%;z-index:2}
+@media(max-width:767px){
+ html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(39px,10.5vw,62px);max-width:none}
+ .nh-manuscript-scene{width:min(77%,290px);aspect-ratio:1.25}
+}
