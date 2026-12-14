@@ -14,7 +14,7 @@ for p in pages:
     assert ('preview/hero-companions.css' in html) == (p == ROOT/'index.html'), p
     journal = p.parent.parent.name=='artikel'
     assert ('data-surface="journal"' if journal else 'data-surface="public"') in html,p
-    assert ('data-theme="light"' if journal else 'data-theme="dark"') in html,p
+    assert 'data-theme="dark"' in html,p
     assert 'data-theme-toggle' not in html,p
     assert 'preview/reconstruction.css' in html,p
     assert ('preview/butterfly.js' in html) == journal,p

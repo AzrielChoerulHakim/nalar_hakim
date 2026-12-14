@@ -23,3 +23,7 @@ Keep existing licensed Source Serif 4 and existing UI sans. Three explicit seman
 
 ## Cinematic opening — scoped typography
 Same licensed Source Serif 4 and UI sans. Rejected all-type layout after rendered comparison; live text over a bounded dark pigment field. Desktop 64–126px headline, mobile 36–91px with original sentence fragments and coral final word; fallback uses existing Georgia stack. Art is separate and decorative, not text rasterization. Native wrap, visible action, 200% and text-spacing regressions required. Journal unchanged.
+
+
+## Dark journal color-only revision
+Owner-directed black/coral reading surface; keep previous Source Serif 4 typography, measure, hierarchy and line spacing. Text #F5F2EF on #0B0B0B, muted #C6BFBB and coral #EC796B; buttons dark text on coral. Right-hand background stays beyond the prose column; print uses light paper. Browser contrast and reflow review pending.

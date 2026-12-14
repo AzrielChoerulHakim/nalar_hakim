@@ -54,6 +54,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 name=route.replace('/index.html','').replace('/','-').replace('.html','')
                 # Guard against a loaded cover collapsing into a zero-height wrapper.
                 if route.startswith('artikel/'):
+                    assert page.locator('html').get_attribute('data-theme')=='dark'
+                    assert page.locator('body').evaluate("""e=>{const s=getComputedStyle(e),p=getComputedStyle(e,'::before');return s.backgroundColor==='rgb(11, 11, 11)'&&p.backgroundImage.includes('journal-wave.svg')&&p.position==='fixed'&&p.right==='0px'&&p.pointerEvents==='none'&&p.zIndex==='-1'&&parseFloat(p.width)>0&&parseFloat(p.width)<=340}""")
+                    assert page.locator('.article-content').evaluate("""e=>{const p=getComputedStyle(document.body,'::before');return e.getBoundingClientRect().right<=innerWidth-parseFloat(p.width)+2&&getComputedStyle(e).color==='rgb(245, 242, 239)'}"""),(route,w,h)
                     for cover in page.locator('.article-cover .story-image:has(img)').all():
                         assert cover.evaluate("""e=>{const i=e.querySelector('img'),b=e.getBoundingClientRect(),r=i.getBoundingClientRect();return i.complete&&i.naturalWidth>0&&b.height>40&&r.height>40&&r.width>40&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&Math.abs(r.width/r.height-i.naturalWidth/i.naturalHeight)<.03}"""),(route,w,h)
                 record(page,route,w,h,page.locator('html').get_attribute('data-theme'))
@@ -312,7 +315,7 @@ with tempfile.TemporaryDirectory() as tmp:
             p.wait_for_function("document.querySelectorAll('.nature-butterfly').length===1")
             p.goto(url+route)
             p.wait_for_function("document.querySelectorAll('.nature-butterfly').length===1")
-            assert p.locator('html').get_attribute('data-theme')=='light'
+            assert p.locator('html').get_attribute('data-theme')=='dark'
             assert p.locator('.nature-firefly').count()==0
             before=dimensions('.nature-butterfly')
             for ratio in (0,.2,.6,1,.3,0):

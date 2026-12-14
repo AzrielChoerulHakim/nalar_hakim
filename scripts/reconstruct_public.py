@@ -19,7 +19,7 @@ def reconstruct_public(html, path):
     if 'http-equiv="refresh"' in html:
         return html
     journal = path.startswith('artikel/')
-    surface, theme, color = ('journal', 'light', '#FFFFFF') if journal else ('public', 'dark', '#0B0B0B')
+    surface, theme, color = ('journal', 'dark', '#0B0B0B') if journal else ('public', 'dark', '#0B0B0B')
     prefix = re.search(r'href="([^"]*)preview/(?:publication|landing-bundle)\.css(?:\?[^"]*)?"', html).group(1)
     html = html.replace('<html lang="id">', f'<html lang="id" data-surface="{surface}" data-theme="{theme}">', 1)
     html = re.sub(r'(<meta name="theme-color" content=")[^"]+(")', lambda m: m[1]+color+m[2], html, count=1)
@@ -37,7 +37,7 @@ def reconstruct_public(html, path):
         if toc:
             html = html.replace(toc[0], '', 1).replace('<div class="article-content">',toc[0].replace(' open>','>')+'<div class="article-content">',1)
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/butterfly.css?v={VERSION}"><script src="{prefix}preview/butterfly.js?v={VERSION}" defer></script></head>',1)
-    reconstruction_version = '20261214-coverfix1' if journal else VERSION
+    reconstruction_version = '20261214-dotwave1' if journal else VERSION
     html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/reconstruction.css?v={reconstruction_version}"></head>',1)
     if path == 'index.html':
         html = re.sub(r'(<a class="nh-catalog-title" href="artikel/([a-z0-9-]+)/">)', index_cover, html)

@@ -1,9 +1,9 @@
-/* Nalar Hakim: fixed public Black Coral / White Journal. No preference switch. */
+/* Nalar Hakim: Black Coral public and journal surfaces. No preference switch. */
 html[data-surface="public"]{
  color-scheme:dark;--bg:#0B0B0B;--surface:#151216;--surface-raised:#251715;--text:#EBE4DF;--muted:#CFC2BA;--line:#3A2624;--control-line:#A37770;--accent:#EC796B;--mint:#EC796B;--accent-wash:#251715;--sky:#251715;--stone:#3A2624;--forest:#EC796B;--cover-violet:#251715;--cover-sage:#301C18;--cover-paper:#EBE4DF;--cover-ink:#F2A99A;--cover-stone:#3A2624;--cover-lilac:#281A1A;
 }
 html[data-surface="journal"]{
- color-scheme:light;--bg:#FFFFFF;--surface:#FAF1EE;--surface-raised:#F7F5F3;--text:#222222;--muted:#5A5552;--line:#D8D3CE;--control-line:#8C817C;--accent:#A94438;--mint:#A94438;--accent-wash:#FAF1EE;--sky:#F7F5F3;--stone:#D8D3CE;--forest:#A94438;--cover-violet:#FAF1EE;--cover-sage:#F7F5F3;--cover-paper:#FFFFFF;--cover-ink:#A94438;--cover-stone:#D8D3CE;--cover-lilac:#FAF1EE;--reading-size:19px;--reading-leading:1.8;
+ color-scheme:dark;--bg:#0B0B0B;--surface:#171313;--surface-raised:#221B19;--text:#F5F2EF;--muted:#C6BFBB;--line:#3C302D;--control-line:#A37770;--accent:#EC796B;--mint:#EC796B;--accent-wash:#251715;--sky:#201615;--stone:#3C302D;--forest:#EC796B;--cover-violet:#251715;--cover-sage:#301C18;--cover-paper:#F5F2EF;--cover-ink:#F2A99A;--cover-stone:#3C302D;--cover-lilac:#281A1A;--reading-size:19px;--reading-leading:1.8;
 }
 html[data-surface] body{background:var(--bg);color:var(--text)}
 html[data-surface] :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -81,8 +81,8 @@ html[data-surface="journal"] .article-toc a:hover{color:var(--accent)}
 
 /* Contrast and safe reading perches. Keep legacy purple fallback gradients out of the public identity. */
 html[data-surface="public"] :is(.empty-state,.story-placeholder,.story-image:not(:has(img))){background:var(--surface)}
-html[data-surface="journal"] :is(input[type="submit"],.search-submit,.button,.donation button,.page-numbers.current){background:var(--accent);color:#FFFFFF}
-html[data-surface="journal"] :is(.button:hover,.donation button:hover,.search-submit:hover){color:#FFFFFF}
+html[data-surface="journal"] :is(input[type="submit"],.search-submit,.button,.donation button,.page-numbers.current){background:var(--accent);color:#0B0B0B}
+html[data-surface="journal"] :is(.button:hover,.donation button:hover,.search-submit:hover){color:#0B0B0B}
 html[data-surface="journal"] .article-layout>.article-header{padding-right:0}
 html[data-surface="journal"] .article-header h1{margin-top:54px}
 html[data-surface="journal"] .article-content .article-references h2{margin-top:52px}
@@ -107,4 +107,36 @@ html[data-surface="public"] .nh-landing .landing-hero-actions .landing-primary:h
 @media(max-width:767px){
  html[data-surface="public"] .nh-landing .landing-hero-statement{font-size:clamp(39px,10.5vw,62px);max-width:none}
  .nh-manuscript-scene{width:min(77%,290px);aspect-ratio:1.25}
+}
+
+/* Right-hand dotted relief: a fixed, static background, never a foreground
+   overlay. Conservative gutter bounds preserve the existing reading column. */
+@media screen{
+ html[data-surface="journal"] body{
+  isolation:isolate;
+  --journal-wave-width:clamp(14px,calc((100vw - 760px) / 2),340px);
+ }
+ html[data-surface="journal"] body::before{
+  content:"";position:fixed;inset:0 0 0 auto;width:var(--journal-wave-width);
+  z-index:-1;pointer-events:none;
+  background:url("journal-wave.svg") no-repeat right center;
+  background-size:340px max(100vh,560px);
+  mask-image:linear-gradient(to right,transparent,#000 30%);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 30%);
+ }
+ @media(min-width:1024px){
+  html[data-surface="journal"] body{
+   --journal-wave-width:clamp(14px,calc(100vw - max(24px,(100vw - 1240px)/2) - 210px - clamp(28px,4vw,65px) - 760px),340px);
+  }
+ }
+ @media(max-width:767px){
+  html[data-surface="journal"] body{--journal-wave-width:14px}
+  html[data-surface="journal"] body::before{background-size:185px max(100vh,500px);opacity:.7}
+ }
+}
+@media print{
+ html[data-surface="journal"]{
+  color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-raised:#FFFFFF;--text:#111111;--muted:#444444;--line:#CCCCCC;--control-line:#777777;--accent:#222222;--mint:#222222;--sky:#FFFFFF;
+ }
+ html[data-surface="journal"] body::before{display:none!important}
 }
