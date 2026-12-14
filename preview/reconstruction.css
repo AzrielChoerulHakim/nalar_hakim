@@ -78,3 +78,13 @@ html[data-surface="journal"] .article-toc a:hover{color:var(--accent)}
  html[data-surface="journal"] .article-content h2,html[data-surface="journal"] .article-content h3{margin-top:52px}
 }
 @media print{.nh-manuscript-scene,.nature-companions{display:none!important}html[data-surface="journal"] .article-layout:has(>.article-toc){display:block}html[data-surface="journal"] .article-toc{position:static;max-height:none}}
+
+/* Contrast and safe reading perches. Keep legacy purple fallback gradients out of the public identity. */
+html[data-surface="public"] :is(.empty-state,.story-placeholder,.story-image:not(:has(img))){background:var(--surface)}
+html[data-surface="journal"] :is(input[type="submit"],.search-submit,.button,.donation button,.page-numbers.current){background:var(--accent);color:#FFFFFF}
+html[data-surface="journal"] :is(.button:hover,.donation button:hover,.search-submit:hover){color:#FFFFFF}
+html[data-surface="journal"] .article-layout>.article-header{padding-right:0}
+html[data-surface="journal"] .article-header h1{margin-top:54px}
+html[data-surface="journal"] .article-content .article-references h2{margin-top:52px}
+html[data-surface="journal"] .article-toc ol{padding-inline:20px 2px}
+@media(min-width:1024px){html[data-surface="journal"] .article-layout>.article-toc a{font-size:14px;min-height:36px;padding-block:7px}}

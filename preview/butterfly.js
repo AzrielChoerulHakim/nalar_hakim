@@ -7,7 +7,7 @@
   const article = document.querySelector('.article-layout');
   if ((!article && !scene) || !window.MutationObserver) return;
   const headings = (article
-    ? [...article.querySelectorAll('.article-header h1,.article-content h2,.article-content h3')]
+    ? [...article.querySelectorAll('.article-header h1,.article-content h2,.article-content h3')].filter(h=>!h.closest('.argument-frame,.article-summary,.article-toc'))
     : ['#landing-title','#landing-manifest-title','#landing-channels-title','#landing-invitation-title','#idea-flow-title','.landing-footer-brand'].map(s => document.querySelector(s))
   ).filter(Boolean);
   if (!headings.length) return;
@@ -133,7 +133,10 @@
     return {x:fits?edge+gutter/2:innerWidth+size,y:innerHeight*.38,kind:'margin',key:fits?'margin:right':'offstage:right'};
   }
   function targetFor(v) {
-    if (v.kind==='butterfly') return innerWidth>=1024 ? marginTarget(0,v.baseSize) : (targets[targets.length>1?1:0] || marginTarget(0,v.baseSize));
+    if (v.kind==='butterfly') {
+      const margin=marginTarget(0,v.baseSize);
+      return innerWidth>=1024 && !margin.key.startsWith('offstage:') ? margin : (targets[targets.length>1?1:0] || margin);
+    }
     return targets[v.index] || marginTarget(v.index,v.baseSize);
   }
   function paint(v) {

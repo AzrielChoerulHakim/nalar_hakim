@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator('img').evaluate_all("(imgs)=>imgs.forEach(i=>i.loading='eager')")
                 page.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
                 name=route.replace('/index.html','').replace('/','-').replace('.html','')
-                record(page,route,w,h,'light')
+                record(page,route,w,h,page.locator('html').get_attribute('data-theme'))
                 if w in (320,390):
                     page.screenshot(path=str(OUT/f'{name}-{w}-full.png'),full_page=True,animations='disabled',timeout=30000)
                     sections=page.locator('header.landing-header,main > section,main > .home-intro,main > .hero-grid,main > .article-grid,main > .submission-layout,main > article > header,main > article > figure,main > article > .article-content > aside,main > article > .article-content > details,main > article > .article-content > section,main > article > footer,main > .related-section,body > footer')
@@ -212,6 +212,8 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.header-actions details').get_attribute('open') is not None
                     p.keyboard.press('Enter')
                     assert p.locator('.header-actions details').get_attribute('open') is None
+                assert p.locator('html').get_attribute('data-surface')==('journal' if path==route else 'public')
+                assert p.locator('[data-theme-toggle]').count()==0
                 # Measure actual palette contrast for text, muted text and action text.
                 ratios=p.evaluate("""()=>{const s=getComputedStyle(document.documentElement),lum=c=>{let a=c.trim().replace(/^#/,'');if(a.length===3)a=[...a].map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(a))return null;return [0,2,4].map(i=>parseInt(a.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0)};const bg=lum(s.getPropertyValue('--bg'));return ['--text','--muted','--accent'].map(n=>{const a=lum(s.getPropertyValue(n));return a===null||bg===null?null:(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05)})}""")
                 assert all(x is not None and x>=4.5 for x in ratios),ratios
