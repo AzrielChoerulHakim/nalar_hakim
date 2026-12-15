@@ -463,7 +463,7 @@ with tempfile.TemporaryDirectory() as tmp:
             ctx.close()
         # Real GPU API test in a separate software WebGL browser, not a DOM-only mock.
         gpu=pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-        for path in ['index.html',route]:
+        for path in [route]:
             for w,h in [(320,800),(390,844),(1440,900),(844,390)]:
                 ctx=gpu.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
                 ctx.add_init_script("""(() => {
@@ -491,9 +491,19 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert all(x['lit']>100 for x in proof['samples']),proof
                 assert proof['samples'][0]['hash']!=proof['samples'][1]['hash'],proof
                 assert spiral.evaluate("e=>getComputedStyle(e).pointerEvents==='none'&&e.getAttribute('aria-hidden')==='true'&&Math.max(e.width,e.height)<=900")
-                if path!= 'index.html': assert p.locator('.nh-journal-wave').count()==1
+                assert p.locator('.nh-journal-wave').count()==1
+                assert spiral.evaluate("e=>e.parentElement===document.body&&getComputedStyle(e).position==='fixed'&&getComputedStyle(e).zIndex==='-1'")
+                before=spiral.bounding_box()
+                p.evaluate("window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-innerHeight))")
+                p.wait_for_function("scrollY>100")
+                after=spiral.bounding_box()
+                assert all(abs(before[k]-after[k])<=1 for k in ('x','y','width','height')),(before,after)
+                p.evaluate("window.scrollTo(0,0)")
+                p.wait_for_function("scrollY===0")
+                again=spiral.bounding_box()
+                assert all(abs(before[k]-again[k])<=1 for k in ('x','y','width','height')),(before,again)
                 record(p,path,w,h,'dialectic-live')
-                label='dialectic-'+('landing' if path=='index.html' else 'journal')+'-'+str(w)
+                label='dialectic-journal-'+str(w)
                 data=base64.b64encode(p.screenshot(type='jpeg',quality=65)).decode()
                 for k in range(0,len(data),8000): print('VISUAL '+label+' '+str(k//8000)+' '+data[k:k+8000],flush=True)
                 p.emulate_media(reduced_motion='reduce')
@@ -506,8 +516,12 @@ with tempfile.TemporaryDirectory() as tmp:
         ctx.add_init_script("""(() => {const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:get.call(this,type,...args)}})()""")
         p=ctx.new_page()
         p.goto(url+'index.html')
-        assert p.locator('.nh-dialectic').count()==1 and not p.locator('.nh-dialectic').is_visible()
+        assert p.locator('.nh-dialectic').count()==0
+        assert p.locator('script[src*="infinite-dialectic"],link[href*="infinite-dialectic"]').count()==0
         assert p.locator('.nh-opening-image').is_visible()
+        p.goto(url+route)
+        assert p.locator('.nh-dialectic').count()==1 and not p.locator('.nh-dialectic').is_visible()
+        assert p.locator('.article-content').is_visible()
         ctx.close()
         gpu.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.

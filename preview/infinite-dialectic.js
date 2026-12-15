@@ -1,14 +1,14 @@
 /* The Infinite Dialectic — original swept metal ribbon, real WebGL mesh. */
 (()=>{
  'use strict';
- const journal=document.documentElement.dataset.surface==='journal';
- const host=journal?document.body:document.querySelector('.nh-landing .landing-hero-stage');
+ if(document.documentElement.dataset.surface!=='journal')return;
+ const host=document.body;
  if(!host||host.querySelector('.nh-dialectic'))return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const narrow=matchMedia('(max-width:899px)');
  const canvas=document.createElement('canvas');
  canvas.className='nh-dialectic';canvas.setAttribute('aria-hidden','true');
- let gl,program,buffer,count=0,uniforms,raf=0,last=0,elapsed=0,visible=true,lost=false,failed=false;
+ let gl,program,buffer,count=0,uniforms,raf=0,last=0,elapsed=0,lost=false,failed=false;
  const TAU=2*Math.PI;
  const vs=`attribute vec3 p;attribute vec3 n;
  uniform float angle;uniform float aspect;uniform float pitch;
@@ -75,15 +75,14 @@
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
  function hide(){stop();canvas.removeAttribute('data-dialectic-ready');}
  function size(){const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return false;const d=Math.min(devicePixelRatio||1,narrow.matches?1:1.35,900/Math.max(b.width,b.height));const w=Math.max(1,Math.round(b.width*d)),h=Math.max(1,Math.round(b.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);return true;}
- function draw(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uniforms[0],.72+elapsed*(journal?.13:.25));gl.uniform1f(uniforms[1],canvas.width/canvas.height);gl.uniform1f(uniforms[2],.32+.10*Math.sin(elapsed*.13));gl.drawArrays(gl.TRIANGLES,0,count);canvas.setAttribute('data-dialectic-ready','');}
- function tick(now){raf=0;if(reduced.matches||document.hidden||!visible||lost||failed)return;const interval=journal?50:33;if(!last||now-last>=interval){elapsed+=last?Math.min((now-last)/1000,.12):0;last=now;draw();}raf=requestAnimationFrame(tick);}
- function sync(){stop();if(reduced.matches||lost||failed){hide();return;}if(document.hidden||!visible)return;try{if(!gl&&!init()){failed=true;hide();return;}if(size()){draw();raf=requestAnimationFrame(tick);}}catch(e){failed=true;hide();}}
+ function draw(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uniforms[0],.72+elapsed*.13);gl.uniform1f(uniforms[1],canvas.width/canvas.height);gl.uniform1f(uniforms[2],.32);gl.drawArrays(gl.TRIANGLES,0,count);canvas.setAttribute('data-dialectic-ready','');}
+ function tick(now){raf=0;if(reduced.matches||document.hidden||lost||failed)return;const interval=50;if(!last||now-last>=interval){elapsed+=last?Math.min((now-last)/1000,.12):0;last=now;draw();}raf=requestAnimationFrame(tick);}
+ function sync(){stop();if(reduced.matches||lost||failed){hide();return;}if(document.hidden)return;try{if(!gl&&!init()){failed=true;hide();return;}if(size()){draw();raf=requestAnimationFrame(tick);}}catch(e){failed=true;hide();}}
  host.prepend(canvas);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide();});
  canvas.addEventListener('webglcontextrestored',()=>{lost=false;failed=false;gl=null;sync();});
  reduced.addEventListener('change',sync);narrow.addEventListener('change',sync);
  window.addEventListener('resize',sync,{passive:true});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',sync);
- if(!journal&&'IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(host);
  if('ResizeObserver' in window)new ResizeObserver(sync).observe(canvas);
  sync();
 })();

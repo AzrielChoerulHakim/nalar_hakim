@@ -45,6 +45,6 @@ def reconstruct_public(html, path):
         html = re.sub(r'(<a class="nh-catalog-title" href="artikel/([a-z0-9-]+)/">)', index_cover, html)
         html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/landing-revision.css?v=20261214-donation1"></head>',1)
     html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/editorial-controls.css?v=20261214-controls1"></head>',1)
-    if journal or path == 'index.html':
-        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/infinite-dialectic.css?v=20261215-dialectic1"><script src="{prefix}preview/infinite-dialectic.js?v=20261215-dialectic1" defer></script></head>',1)
+    if journal:
+        html = html.replace('</head>',f'<link rel="stylesheet" href="{prefix}preview/infinite-dialectic.css?v=20261215-dialectic2"><script src="{prefix}preview/infinite-dialectic.js?v=20261215-dialectic2" defer></script></head>',1)
     return html
