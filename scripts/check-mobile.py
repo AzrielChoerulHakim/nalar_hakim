@@ -461,6 +461,55 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert action.bounding_box()['height']>=44
             record(p,'kirim-naskah.html',w,h,'editorial-action')
             ctx.close()
+        # Real GPU API test in a separate software WebGL browser, not a DOM-only mock.
+        gpu=pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+        for path in ['index.html',route]:
+            for w,h in [(320,800),(390,844),(1440,900),(844,390)]:
+                ctx=gpu.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
+                ctx.add_init_script("""(() => {
+                  const draw=WebGLRenderingContext.prototype.drawArrays;
+                  WebGLRenderingContext.prototype.drawArrays=function(...args){
+                    draw.apply(this,args);
+                    if(!this.canvas.classList.contains('nh-dialectic'))return;
+                    const state=window.__nhDialecticProof ||= {draws:0,samples:[]};
+                    state.draws++;
+                    if(state.draws===1||state.draws===12){
+                      const pixels=new Uint8Array(this.drawingBufferWidth*this.drawingBufferHeight*4);
+                      this.readPixels(0,0,this.drawingBufferWidth,this.drawingBufferHeight,this.RGBA,this.UNSIGNED_BYTE,pixels);
+                      let lit=0,hash=2166136261;
+                      for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]>0)lit++;hash=Math.imul(hash^pixels[i]^pixels[i+1]^pixels[i+3],16777619);}
+                      state.samples.push({lit,hash});
+                    }
+                  };
+                })()""")
+                p=ctx.new_page()
+                p.goto(url+path)
+                spiral=p.locator('.nh-dialectic[data-dialectic-ready]')
+                spiral.wait_for()
+                p.wait_for_function("window.__nhDialecticProof?.samples.length===2")
+                proof=p.evaluate("window.__nhDialecticProof")
+                assert all(x['lit']>100 for x in proof['samples']),proof
+                assert proof['samples'][0]['hash']!=proof['samples'][1]['hash'],proof
+                assert spiral.evaluate("e=>getComputedStyle(e).pointerEvents==='none'&&e.getAttribute('aria-hidden')==='true'&&Math.max(e.width,e.height)<=900")
+                if path!= 'index.html': assert p.locator('.nh-journal-wave').count()==1
+                record(p,path,w,h,'dialectic-live')
+                label='dialectic-'+('landing' if path=='index.html' else 'journal')+'-'+str(w)
+                data=base64.b64encode(p.screenshot(type='jpeg',quality=65)).decode()
+                for k in range(0,len(data),8000): print('VISUAL '+label+' '+str(k//8000)+' '+data[k:k+8000],flush=True)
+                p.emulate_media(reduced_motion='reduce')
+                p.wait_for_function("!document.querySelector('.nh-dialectic').hasAttribute('data-dialectic-ready')")
+                assert not p.locator('.nh-dialectic').is_visible()
+                p.emulate_media(reduced_motion='no-preference')
+                spiral.wait_for()
+                ctx.close()
+        ctx=gpu.new_context(viewport={'width':390,'height':844})
+        ctx.add_init_script("""(() => {const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:get.call(this,type,...args)}})()""")
+        p=ctx.new_page()
+        p.goto(url+'index.html')
+        assert p.locator('.nh-dialectic').count()==1 and not p.locator('.nh-dialectic').is_visible()
+        assert p.locator('.nh-opening-image').is_visible()
+        ctx.close()
+        gpu.close()
         # Compact rendered evidence in the job log for visual inspection, in addition to PNG artifacts.
         ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
         p=ctx.new_page()

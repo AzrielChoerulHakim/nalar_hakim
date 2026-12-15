@@ -22,6 +22,8 @@ for p in pages:
     assert html.count('preview/editorial-controls.css')==1,p
     assert ('preview/butterfly.js' in html) == journal,p
     assert ('preview/journal-wave.js' in html) == journal,p
+    assert ('preview/infinite-dialectic.js' in html)==(journal or p==ROOT/'index.html'),p
+    assert ('preview/infinite-dialectic.css' in html)==(journal or p==ROOT/'index.html'),p
     if p == ROOT/'index.html':
         assert html.count('id="donasi"')==1,p
         assert '<a href="#donasi">Donasi</a>' in html,p
