@@ -6,15 +6,15 @@
   display:block;visibility:hidden;pointer-events:none;
   position:fixed;right:var(--journal-wave-inset,3.5vw);
   top:50vh;top:50svh;transform:translateY(-50%);
-  width:clamp(210px,38vw,540px);height:76vh;height:76svh;
-  max-width:none;z-index:-1;opacity:.34;
-  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 30%,#000 70%,#000 100%);
+  width:clamp(270px,52vw,740px);height:76vh;height:76svh;
+  max-width:none;z-index:-1;opacity:.78;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.45) 28%,#000 68%,#000 100%);
  }
  html[data-surface="journal"] body>.nh-dialectic[data-dialectic-ready]{visibility:visible}
  @media(max-width:767px){
   html[data-surface="journal"] body>.nh-dialectic{
-   width:52vw;height:64vh;height:64svh;opacity:.18;
-   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 30%,#000 85%);
+   width:88vw;height:64vh;height:64svh;opacity:.56;
+   mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.44) 38%,#000 90%);
   }
  }
  @media(prefers-reduced-motion:reduce){.nh-dialectic{visibility:hidden!important}}

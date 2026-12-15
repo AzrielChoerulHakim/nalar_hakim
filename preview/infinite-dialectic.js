@@ -27,13 +27,13 @@
  float key=max(dot(N,normalize(vec3(-.8,1.,1.3))),0.);
  float rim=max(dot(N,normalize(vec3(1.,.3,-.65))),0.);
  float fres=pow(1.-ndv,3.5);
- vec3 base=vec3(.46,.105,.075);
- vec3 reflection=vec3(.92,.46,.32)*panel(R,vec3(-.65,.8,1.),12.)
-  +vec3(.84,.22,.15)*panel(R,vec3(1.,.28,-.45),8.)
-  +vec3(.96,.70,.54)*panel(R,vec3(.45,1.,.45),46.)
+ vec3 base=vec3(.64,.165,.115);
+ vec3 reflection=vec3(.96,.43,.30)*panel(R,vec3(-.65,.8,1.),7.)
+  +vec3(.95,.30,.21)*panel(R,vec3(1.,.28,-.45),5.)
+  +vec3(.98,.66,.48)*panel(R,vec3(.45,1.,.45),24.)
   +vec3(.42,.12,.095)*panel(R,vec3(-1.,-.6,.2),5.);
- vec3 c=base*(.11+.47*key+.13*rim)+reflection*(.62+.32*fres)+vec3(.35,.09,.065)*fres*.40;
- c=pow(max(c,vec3(0.)),vec3(.82));gl_FragColor=vec4(min(c,vec3(1.)),1.);}`;
+ vec3 c=base*(.23+.55*key+.24*rim)+reflection*(.80+.24*fres)+vec3(.50,.12,.085)*fres*.55;
+ c=pow(max(c,vec3(0.)),vec3(.82));gl_FragColor=vec4(min(c,vec3(.92,.39,.28)),1.);}`;
  function mesh(){
   const steps=256,sides=16,vertices=[],points=[],normals=[];
   const unit=v=>{const d=Math.hypot(...v)||1;return v.map(x=>x/d);};

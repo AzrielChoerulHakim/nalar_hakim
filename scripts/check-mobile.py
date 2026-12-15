@@ -502,6 +502,20 @@ with tempfile.TemporaryDirectory() as tmp:
                 p.wait_for_function("scrollY===0")
                 again=spiral.bounding_box()
                 assert all(abs(before[k]-again[k])<=1 for k in ('x','y','width','height')),(before,again)
+                # Verify the displayed image, not only the GPU buffer. Hide the
+                # spiral temporarily and compare the composited viewport pixels.
+                p.evaluate("document.querySelector('.nh-journal-wave').style.visibility='hidden'")
+                shown=base64.b64encode(p.screenshot(type='png')).decode()
+                p.evaluate("document.querySelector('.nh-dialectic').style.visibility='hidden'")
+                hidden=base64.b64encode(p.screenshot(type='png')).decode()
+                p.evaluate("document.querySelector('.nh-dialectic').style.removeProperty('visibility');document.querySelector('.nh-journal-wave').style.removeProperty('visibility')")
+                visible_pixels=p.evaluate("""async ([a,b])=>{
+                    const decode=async v=>{const i=new Image();i.src='data:image/png;base64,'+v;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);return g.getImageData(0,0,c.width,c.height).data};
+                    const x=await decode(a),y=await decode(b);let n=0;
+                    for(let i=0;i<x.length;i+=4)if(x[i]-y[i]>=32&&x[i]-x[i+1]>=20)n++;
+                    return n;
+                }""",[shown,hidden])
+                assert visible_pixels>150,(w,h,visible_pixels)
                 record(p,path,w,h,'dialectic-live')
                 label='dialectic-journal-'+str(w)
                 data=base64.b64encode(p.screenshot(type='jpeg',quality=65)).decode()
