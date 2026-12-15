@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "noMechanismReason": "No additional reference mechanism is needed; the existing native scroll timeline and finite CSS entrance suffice for a readable independent publication.",
+  "project": {
+    "name": "Nalar Hakim",
+    "audience": "Readers of legal essays and case commentary",
+    "goal": "Recognize the publication's unfinished-thought thesis and enter the reading room",
+    "readerJobs": [
+      "show-process"
+    ],
+    "constraints": "Preserve Black Coral, butterfly, native links and static/reduced-motion content."
+  },
+  "evidence": [
+    {
+      "id": "F1",
+      "claim": "The actual landing statement is Hukum selalu tidak pernah selesai; the owner selected Fragmented Mind.",
+      "source": "index.html at 897e32040d0a6e32df35d354b908dbec560c2e25; owner instruction 2026-12-15",
+      "status": "verified",
+      "tags": [
+        "verified-content"
+      ]
+    }
+  ],
+  "selections": [],
+  "rejectedAlternatives": [
+    {
+      "mechanismId": "progressive-chapter",
+      "reason": "No pinned scene or delayed entry to the reading room is warranted."
+    }
+  ],
+  "qa": {
+    "reviewedCommit": "",
+    "environment": "Pending browser review",
+    "checks": []
+  }
+}

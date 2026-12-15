@@ -38,6 +38,10 @@ for p in pages:
         assert '<span>Hukum selalu</span> <span>tidak pernah</span> <em>selesai.</em>' in html,p
         assert 'preview/landing-revision.css' in html,p
         assert html.count('class="nh-opening-image"')==1,p
+        assert 'preview/art/fragmented-mind.svg' in html,p
+        assert html.count('class="nh-mind-shard ') == 3,p
+        assert '<figure class="nh-opening-art" aria-hidden="true">' in html,p
+        assert 'preview/covers/harta-bersama-bukan-seluruhnya-warisan.webp' not in html.split('<div class="nature-hero-copy">', 1)[0],p
         assert 'fetchpriority="high"' in html,p
         assert html.count('class="nh-index-cover"')>=3,p
         assert 'Aktifkan gambar untuk satu gerak menimbang.' not in html, p

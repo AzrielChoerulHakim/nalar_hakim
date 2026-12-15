@@ -8,12 +8,11 @@
     ],
     "constraints": [
       "mobile only",
-      "no new SVG",
       "native scroll",
       "no hidden prose",
       "Retired ornamental CSS excluded from active public bundles",
-      "Opening depth confined to real published artwork; text and navigation stationary",
-      "Infinite Dialectic is wall-clock ambient 3D, not a scroll system; existing selections unchanged. No additional scroll coupling or scroll capture."
+      "Infinite Dialectic is wall-clock ambient 3D, not a scroll system; existing selections unchanged. No additional scroll coupling or scroll capture.",
+      "Opening depth confined to original Fragmented Mind artwork; text and navigation stationary. No additional scroll owner."
     ],
     "baseline": "semantic-document"
   },
@@ -30,8 +29,8 @@
     },
     {
       "id": "source-02",
-      "claim": "Actual published cubist cover reused as the opening environment.",
-      "source": "preview/covers/harta-bersama-bukan-seluruhnya-warisan.webp at abe92e96d27b11a3facbf258f12a0262ca3cabcd",
+      "claim": "Owner approved an original fragmented cubist portrait as the landing identity, preserving the Black Coral palette and butterfly.",
+      "source": "Owner instruction 2026-12-15; index.html and DESIGN_DECISIONS.md at 897e32040d0a6e32df35d354b908dbec560c2e25",
       "status": "verified",
       "tags": [
         "licensed-media"
@@ -63,9 +62,9 @@
     },
     {
       "systemId": "depth-parallax-theatre",
-      "why": "The actual published painting is the foreground visual of an editorial gallery, and bounded relative depth separates it from the live headline during the transition to the publication spread.",
+      "why": "The original sculptural portrait interprets the publication's unfinished-thought thesis; bounded depth connects it to the article spread.",
       "readerBenefit": "A continuous entrance to the published work without slowing or trapping scrolling.",
-      "implementation": "Native CSS view timeline, existing opening image only: scale 1.02 to 1.08, translation 0 to 5% on desktop. Static grain and vignette; no new JS or scroll mechanism.",
+      "implementation": "Existing native CSS view timeline: portrait assembly moves from translateY(-50%) scale(1) to translateY(-43%) scale(1.055); three separate finite entry animations settle under five seconds. No new scroll source.",
       "stateSource": "Opening section viewport exit progress.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Lazarus Scroll Director S09 native view timeline recipe; no third-party code or media.",
@@ -78,9 +77,9 @@
       ],
       "rejectionConsidered": "Rejected pinned scrolling and horizontal galleries because they interrupt reading.",
       "fallback": {
-        "noJs": "Complete static artwork, text and navigation.",
-        "reducedMotion": "Static image, no animation or transform.",
-        "mobile": "Static top crop with dark lower gradient."
+        "noJs": "Complete static portrait and live text, links remain native.",
+        "reducedMotion": "Static artwork and detached shards; no entry or exit animation.",
+        "mobile": "Independent centered portrait composition; no exit animation."
       }
     }
   ],
@@ -91,8 +90,8 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "bb722fb4b8afb02f7d1b47d6358a9416decabf45",
-    "environment": "Previous cinematic CI: 269 states, zero geometry flags; finishing revision requires fresh CI and visual review.",
+    "reviewedCommit": "",
+    "environment": "New portrait source integration; browser and OS release evidence pending.",
     "checks": []
   }
 }

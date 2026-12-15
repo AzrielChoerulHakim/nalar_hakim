@@ -128,6 +128,18 @@ with tempfile.TemporaryDirectory() as tmp:
         assert p.locator('#sumber-rujukan').count()==1
         assert p.locator('.nh-reading-rail').count()==0
         ctx.close()
+        # The portrait is complete without animation; normal motion settles in under five seconds.
+        for w,h in [(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=w<768,is_mobile=w<768,reduced_motion='no-preference')
+            p=ctx.new_page()
+            p.goto(url+'index.html')
+            p.wait_for_function("document.querySelector('.nh-opening-image').complete && document.querySelector('.nh-opening-image').naturalWidth > 0")
+            assert p.locator('.nh-mind-shard').evaluate_all("xs=>xs.every(e=>getComputedStyle(e).animationName.startsWith('nh-mind-arrive-'))")
+            p.wait_for_function("Array.from(document.querySelectorAll('.nh-mind-shard')).every(e=>e.getAnimations().every(a=>a.playState==='finished'))",timeout=9000)
+            shot(p,f'fragmented-mind-{w}.png')
+            p.emulate_media(reduced_motion='reduce')
+            assert p.locator('.nh-mind-shard').evaluate_all("xs=>xs.every(e=>getComputedStyle(e).animationName==='none')")
+            ctx.close()
         for w,h in [(320,800),(390,844),(844,390)]:
             ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,reduced_motion='no-preference')
             p=ctx.new_page()
@@ -191,6 +203,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert p.locator('.landing-hero-stage[data-nature-scene]').count()==1
                     assert p.locator('.nh-opening-image').count()==1
                     assert p.locator('.nh-opening-image').evaluate('e=>e.complete&&e.naturalWidth>0')
+                    assert 'fragmented-mind.svg' in p.locator('.nh-opening-image').get_attribute('src')
+                    assert p.locator('.nh-mind-shard').count()==3
+                    assert p.locator('.nh-mind-shard').evaluate_all("xs=>xs.every(e=>getComputedStyle(e).animationName==='none')")
+                    assert p.locator('.nh-mind-object').bounding_box()['width']>0
+                    assert p.locator('.nh-mind-fragments').evaluate("e=>getComputedStyle(e).pointerEvents==='none'")
                     assert p.locator('.nh-opening-art').evaluate('e=>getComputedStyle(e).pointerEvents')=='none'
                     assert p.locator('.nh-opening-image').evaluate('e=>getComputedStyle(e).animationName')=='none'
                     # Finishing layers must not intercept links or introduce motion in reduced mode.
