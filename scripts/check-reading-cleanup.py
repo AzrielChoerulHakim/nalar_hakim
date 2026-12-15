@@ -17,6 +17,8 @@ for p in pages:
     assert 'data-theme="dark"' in html,p
     assert 'data-theme-toggle' not in html,p
     assert 'preview/reconstruction.css' in html,p
+    assert re.search(r'<link rel="icon" href="[^"]*preview/favicon\.png\?v=[0-9a-f]{10}" type="image/png" sizes="64x64">',html),p
+    assert 'preview/favicon.svg' not in html,p
     assert html.count('preview/editorial-controls.css')==1,p
     assert ('preview/butterfly.js' in html) == journal,p
     assert ('preview/journal-wave.js' in html) == journal,p
@@ -75,3 +77,8 @@ for name in ('hero-companions.js','butterfly.js'):
     assert src.count("style.setProperty('--visitor-size'")==1
     assert '#EC796B' in src and not re.search(r'v\.size\s*=',src)
 print('PASS: fixed Black Coral / White Journal route contract')
+
+# Approved raster favicon, exact PNG header and dimensions.
+import struct
+icon=(ROOT/'preview/favicon.png').read_bytes()
+assert icon[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',icon[16:24])==(64,64)

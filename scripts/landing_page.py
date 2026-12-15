@@ -27,7 +27,7 @@ def render_landing(site_url='https://azrielchoerulhakim.github.io/nalar_hakim/',
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F5F6F2">
 __THEME_INIT__
-<link rel="icon" href="preview/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="preview/favicon.png" type="image/png" sizes="64x64">
 <title>Nalar Hakim — Hukum Selalu Tidak Pernah Selesai</title>
 <link rel="stylesheet" href="preview/landing-bundle.css">
 <script src="theme/nalar-hakim/assets/site.js" defer></script><script src="preview/motion.js" defer></script><script src="preview/editorial-motion.js" defer></script><script src="preview/article-transitions.js" defer blocking="render"></script><script src="preview/nature-scene.js" defer></script><script src="preview/desktop-nature.js" data-butterfly-src="preview/butterfly.js" defer></script><script src="preview/desktop-nature.js" data-desktop-src="preview/scroll-story.js" defer></script>
